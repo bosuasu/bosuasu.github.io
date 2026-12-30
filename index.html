@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sân Chơi Dân Gian</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <style>
@@ -47,12 +49,23 @@ body.img::before{content:"";position:fixed;inset:0;z-index:-1;background:#fdf8ee
 body.img .box,body.img section{background:#fffc;border-radius:16px}
 body.img section{padding:8px;margin:10px 0}
 body.img section[hidden]{display:none}
+#big{position:fixed;top:12%;left:4%;right:4%;z-index:20;padding:18px;border-radius:18px;border:4px solid #fff;background:linear-gradient(135deg,#d6001c,#ff8a00,#8a2be2);color:#fff;font:900 1.6rem system-ui,sans-serif;text-shadow:0 2px 4px #000;overflow-wrap:anywhere;pointer-events:none}
+#big[hidden]{display:none}
+#disco{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+#disco[hidden]{display:none}
+#disco::before{content:"";position:absolute;inset:-50%;background:conic-gradient(#f066,#ff06,#0f66,#0ff6,#66f6,#f0f6,#f066);animation:spin 6s linear infinite}
+#disco span{position:absolute;top:-50px;font-size:30px;animation:fall 4s linear infinite}
+#disco b{position:absolute;top:2%;left:calc(50% - 30px);width:60px;font-size:50px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#disco *,#disco::before{animation:none!important}}
 </style>
 </head>
 <body>
 <button id="gear" aria-label="Cài đặt">⚙️</button>
 <div id="set" hidden><b>Màu nền</b><br><button id="pic" aria-label="Ảnh nền" style="background:url(download.jpg) center/cover"></button><button data-bg="#ffffff" aria-label="Trắng" style="background:#ffffff"></button><button data-bg="#141a46" aria-label="Xanh đêm" style="background:#141a46"></button><button data-bg="#111111" aria-label="Đen" style="background:#111111"></button><button data-bg="#ffe3ec" aria-label="Hồng" style="background:#ffe3ec"></button><button data-bg="#dff6e4" aria-label="Xanh lá" style="background:#dff6e4"></button><br><label>Màu khác <input type="color" id="pick" value="#ffffff"></label></div>
-<h1>🎮 Sân Chơi Dân Gian</h1>
+<img src="logo.png" alt="Logo Sân Chơi Dân Gian" width="110" height="110">
+<h1>Sân Chơi Dân Gian</h1>
 <details class="box" open><summary>Tên của bạn</summary><input id="name" maxlength="16" placeholder="Nhập tên"></details>
 <details id="tabs" class="box" open><summary>Chọn trò chơi</summary><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button></details>
 
@@ -86,19 +99,30 @@ body.img section[hidden]{display:none}
 <p><b>Bịt mắt bắt dê:</b> người bịt mắt tìm bắt người trong vòng.</p>
 </details>
 
+<div id="disco" hidden></div>
+<div id="big" hidden role="alert"></div>
 <div id="end" hidden><div><h2 id="result"></h2><button id="again" class="on">Chơi lại</button><button id="close">Đóng</button></div></div>
 <div id="adm" hidden><div>
 <div id="login"><h3>🔒 Mật khẩu</h3><input id="pass" type="password" inputmode="numeric" size="10"><button id="ok">Vào</button><p id="perr"></p></div>
-<div id="panel" hidden><h3>👑 Bảng Admin</h3><input id="note" maxlength="100" placeholder="Thông báo"><button id="tell">Gửi thông báo</button><button id="wipe">Xóa chat trên máy này</button></div>
+<div id="panel" hidden><h3>👑 Bảng Admin</h3><input id="note" maxlength="100" placeholder="Thông báo"><button id="tell">Gửi thông báo</button><button id="disco-btn">🪩 Triệu hồi disco</button><button id="wipe">Xóa chat trên máy này</button><p>Buff đi liền <input id="bn" type="number" min="2" max="9" value="3" style="width:64px"> nước <button id="buff">Bật buff</button></p></div>
 <button id="quit">Đóng</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
+let buff=0,bigTimer;
+function shout(t){const b=$('big');b.textContent=t;b.hidden=false;clearTimeout(bigTimer);bigTimer=setTimeout(()=>b.hidden=true,5000)}
+let discoTimer;
+const DISCO='📢 ADMIN: 🪩 Thời tiết DISCO!';
+function disco(){
+  const d=$('disco');
+  d.innerHTML='<b>🪩</b>'+Array.from({length:18},(_,i)=>`<span style="left:${Math.random()*95}%;animation-delay:-${Math.random()*4}s">${['🎵','✨','🎶','⭐'][i%4]}</span>`).join('');
+  d.hidden=false;clearTimeout(discoTimer);discoTimer=setTimeout(()=>d.hidden=true,60000);
+}
 const $=id=>document.getElementById(id),N=10,pick=a=>a[Math.random()*a.length|0];
 let opp='';const me=()=>$('name').value.trim()||'Bạn';
 let dead,game='caro',cells,turn,over,sel,chess,peer,conn,side=0,timer;
 // side: 0 = đi trước (X / Trắng), 1 = đi sau
 function start(){
-  dead=[[],[]];clearTimeout(timer);$('end').hidden=true;over=false;sel=null;turn=0;
+  dead=[[],[]];clearTimeout(timer);$('end').hidden=true;over=false;sel=null;turn=0;buff=0;
   cells=Array(N*N).fill('');
   xq='rheakaehr/         /.c.....c./p.p.p.p.p/         /         /P.P.P.P.P/.C.....C./         /RHEAKAEHR'.split('/').flatMap(x=>[...x].map(p=>p==='.'||p===' '?'':p));chess=new Chess();draw();
 }
@@ -152,8 +176,8 @@ function draw(){
   }
 }
 const myTurn=()=>!over&&(conn?conn.open&&turn===side:$('mode').value==='2'||turn===0);
-function act(m,remote){
-  let msg='';
+function act(m,remote,k){
+  let msg='';const mover=turn;
   if(game==='vua'){
     const mv=chess.move(m);
     if(!mv)return false;
@@ -172,14 +196,20 @@ function act(m,remote){
     if(five(m,p)>=1e6)msg=p+' thắng!';
     else if(cells.every(x=>x))msg='Hòa!';
   }
-  turn=1-turn;sel=null;over=!!msg;draw();
+  // buff: giữ lượt. Chiếu tướng hoặc hết ván thì dừng buff
+  let keep=remote?!!k:mover===(conn?side:0)&&!msg&&buff>1&&!(game==='vua'&&chess.in_check())&&!(game==='tuong'&&check(1-mover));
+  if(keep&&game==='vua'){const f=chess.fen().split(' '),old=f.join(' ');f[1]=mover?'b':'w';f[3]='-';chess.load(f.join(' '));if(!chess.moves().length){chess.load(old);keep=false}}
+  if(keep&&game==='tuong'&&!legal(mover).length)keep=false;
+  if(!remote&&mover===(conn?side:0)&&buff)buff=keep?buff-1:0;
+  turn=keep?mover:1-mover;sel=null;over=!!msg;draw();
+  if(keep)$('status').textContent+=remote?' (đối thủ đang buff)':' (buff: còn '+buff+' nước)';
   if(msg){
     $('status').textContent=msg;
-    const w=1-turn,who=conn?(w===side?me():opp||'Đối thủ'):w===0?me():$('mode').value==='2'?'Người 2':'BOT';
+    const w=mover,who=conn?(w===side?me():opp||'Đối thủ'):w===0?me():$('mode').value==='2'?'Người 2':'BOT';
     $('result').textContent=msg==='Hòa!'?msg:'🏆 '+who+' WIN!';
     $('end').hidden=false;
   }
-  if(conn&&!remote)conn.send({t:'m',m,n:me()});
+  if(conn&&!remote)conn.send({t:'m',m,k:keep,n:me()});
   if(!conn&&!over&&turn===1&&$('mode').value!=='2')timer=setTimeout(bot,200);
   return true;
 }
@@ -299,7 +329,7 @@ function wire(c){
   c.on('data',d=>{
     opp=d.n||opp;
     if(d.t==='new'){show(d.g);start()}
-    else if(turn!==side)act(d.m,true);
+    else if(turn!==side)act(d.m,true,d.k);
   });
   c.on('close',()=>{leave();$('net').textContent='Bạn chơi đã rời phòng.';start()});
 }
@@ -461,7 +491,7 @@ if(i<0)p.textContent=t;
 else{const n=document.createElement('b'),m=document.createElement('div');n.textContent=t.slice(0,i);n.style.color='#e8590c';m.textContent=t.slice(i+2);p.append(n,m)}$('log').append(p);while($('log').children.length>60)$('log').firstChild.remove();$('log').scrollTop=1e9}
 if(chat){
   chat.on('connect',()=>{chat.subscribe(room);say('Đã vào chat chung.')});
-  chat.on('message',(t,m)=>say(String(m).slice(0,150)));
+  chat.on('message',(t,m)=>{const x=String(m).slice(0,150);say(x);if(x.startsWith('📢 ADMIN: '))shout(x);if(x===DISCO)disco()});
 }else say('Không tải được chat.');
 const send=()=>{const t=$('msg').value.trim();
   // lệnh bí mật: không gửi lên chat
@@ -471,6 +501,14 @@ $('send').onclick=send;
 const login=()=>{if($('pass').value==='1372'){$('login').hidden=true;$('panel').hidden=false}else $('perr').textContent='Sai mật khẩu'};
 $('ok').onclick=login;$('pass').onkeydown=e=>{if(e.key==='Enter')login()};
 $('quit').onclick=()=>$('adm').hidden=true;
+$('buff').onclick=()=>{
+  buff=Math.min(9,Math.max(2,parseInt($('bn').value)||3));
+  $('adm').hidden=true;
+};
+$('disco-btn').onclick=()=>{
+  if(chat&&chat.connected)chat.publish(room,DISCO);else{shout(DISCO);disco()}
+  $('adm').hidden=true;
+};
 $('wipe').onclick=()=>$('log').replaceChildren();
 $('tell').onclick=()=>{const t=$('note').value.trim();if(t&&chat&&chat.connected){chat.publish(room,'📢 ADMIN: '+t);$('note').value=''}};$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
 // Cài đặt màu nền, chữ tự đổi đen hoặc trắng cho dễ đọc
