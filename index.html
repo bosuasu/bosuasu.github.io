@@ -42,11 +42,16 @@ h1{padding:0 44px}
 #adm{position:fixed;inset:0;z-index:9;background:#000a;display:flex;align-items:center;justify-content:center}
 #adm[hidden]{display:none}
 #adm>div{background:#fff;color:#1b1f3b;padding:20px;border-radius:20px;width:260px}
+/* Ảnh nền */
+body.img::before{content:"";position:fixed;inset:0;z-index:-1;background:#fdf8ee url("download.jpg") center/cover no-repeat}
+body.img .box,body.img section{background:#fffc;border-radius:16px}
+body.img section{padding:8px;margin:10px 0}
+body.img section[hidden]{display:none}
 </style>
 </head>
 <body>
 <button id="gear" aria-label="Cài đặt">⚙️</button>
-<div id="set" hidden><b>Màu nền</b><br><button data-bg="#ffffff" aria-label="Trắng" style="background:#ffffff"></button><button data-bg="#141a46" aria-label="Xanh đêm" style="background:#141a46"></button><button data-bg="#111111" aria-label="Đen" style="background:#111111"></button><button data-bg="#ffe3ec" aria-label="Hồng" style="background:#ffe3ec"></button><button data-bg="#dff6e4" aria-label="Xanh lá" style="background:#dff6e4"></button><br><label>Màu khác <input type="color" id="pick" value="#ffffff"></label></div>
+<div id="set" hidden><b>Màu nền</b><br><button id="pic" aria-label="Ảnh nền" style="background:url(download.jpg) center/cover"></button><button data-bg="#ffffff" aria-label="Trắng" style="background:#ffffff"></button><button data-bg="#141a46" aria-label="Xanh đêm" style="background:#141a46"></button><button data-bg="#111111" aria-label="Đen" style="background:#111111"></button><button data-bg="#ffe3ec" aria-label="Hồng" style="background:#ffe3ec"></button><button data-bg="#dff6e4" aria-label="Xanh lá" style="background:#dff6e4"></button><br><label>Màu khác <input type="color" id="pick" value="#ffffff"></label></div>
 <h1>🎮 Sân Chơi Dân Gian</h1>
 <details class="box" open><summary>Tên của bạn</summary><input id="name" maxlength="16" placeholder="Nhập tên"></details>
 <details id="tabs" class="box" open><summary>Chọn trò chơi</summary><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button></details>
@@ -471,15 +476,25 @@ $('tell').onclick=()=>{const t=$('note').value.trim();if(t&&chat&&chat.connected
 // Cài đặt màu nền, chữ tự đổi đen hoặc trắng cho dễ đọc
 function paint(c){
   const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  document.body.classList.remove('img');
   document.body.style.background=c;
   document.body.style.color=r*.3+g*.59+b*.11>140?'#1b1f3b':'#ffffff';
   $('pick').value=c;
-  try{localStorage.setItem('bg',c)}catch(e){}
+  try{localStorage.setItem('bg2',c)}catch(e){}
 }
 $('gear').onclick=()=>$('set').hidden=!$('set').hidden;
 document.querySelectorAll('[data-bg]').forEach(x=>x.onclick=()=>paint(x.dataset.bg));
 $('pick').oninput=()=>paint($('pick').value);
-try{const c=localStorage.getItem('bg');if(c)paint(c)}catch(e){}
+function picture(){
+  document.body.classList.add('img');
+  document.body.style.background='';
+  document.body.style.color='#1b1f3b';
+  try{localStorage.removeItem('bg2')}catch(e){}
+}
+$('pic').onclick=picture;
+picture.saved=null;
+try{picture.saved=localStorage.getItem('bg2')}catch(e){}
+picture.saved?paint(picture.saved):picture();
 show('caro');start();reset();spin();
 </script>
 </body>
