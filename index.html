@@ -82,6 +82,9 @@ body.img section[hidden]{display:none}
 #tmsg{font-size:20px;font-weight:700;text-align:center;white-space:pre-line}
 #myname{text-align:center;font-size:22px;font-weight:700}
 #myname input{all:unset;color:#d6001c;font-weight:900;field-sizing:content;max-width:100%;text-shadow:0 0 4px #fff}
+#vs,#kvs{display:flex;gap:6px;align-items:center;justify-content:center;margin:8px 0}
+#vs>div,#kvs>div{flex:1;border:2px solid #8886;border-radius:12px;padding:6px;overflow-wrap:anywhere}
+#vs>.go{border-color:#e8590c;background:#e8590c22}
 </style>
 </head>
 <body>
@@ -90,15 +93,20 @@ body.img section[hidden]{display:none}
 <img src="logo.png" alt="Logo Sân Chơi Dân Gian" width="110" height="110">
 <h1>Sân Chơi Dân Gian</h1>
 <p id="myname">👋 Xin chào, <input id="name" maxlength="16" readonly></p>
-<details id="tabs" class="box" open><summary>Chọn trò chơi</summary><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="quan">Ô ăn quan</button><button data-g="tron">Trốn tìm</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button></details>
+<details id="tabs" class="box" open><summary>Chọn trò chơi</summary><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="quan">Ô ăn quan</button><button data-g="tron">Trốn tìm</button><button data-g="oan">Oẳn tù tì</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button></details>
 
 <section id="tron" hidden>
-<p>Số người trốn: <select id="tn"><option>1</option><option selected>2</option><option>3</option></select></p>
+<p>👻 1 ma, tối đa 3 người trốn, map ngẫu nhiên</p>
 <button id="tbot">Chơi với bot</button><button id="thost">Tạo phòng</button><input id="tcode" maxlength="4" inputmode="numeric" placeholder="Mã phòng" style="width:100px"><button id="tjoin">Vào phòng</button><button id="tgo" hidden>Bắt đầu</button>
 <p id="tmsg" aria-live="polite"></p><div id="tmap" hidden><img src="nha.jpg" alt="Bản đồ nhà 7 phòng"><div id="trooms"></div><div id="ghost">👻</div></div>
 </section>
+<section id="oan" hidden style="text-align:center">
+<p><button id="obot">Chơi với bot</button> <button id="ohost">Tạo phòng</button> <input id="ocode" maxlength="4" inputmode="numeric" placeholder="Mã phòng" style="width:100px"> <button id="ojoin">Vào phòng</button></p>
+<p id="omsg" aria-live="polite" style="font-size:20px;font-weight:700;white-space:pre-line">Chọn Búa, Bao hoặc Kéo để chơi với bot</p>
+<p><button data-c="0" style="font-size:24px">✊ Búa</button> <button data-c="1" style="font-size:24px">✋ Bao</button> <button data-c="2" style="font-size:24px">✌️ Kéo</button></p>
+</section>
 <section id="play">
-<p id="net"></p><p id="status"></p>
+<p id="net"></p><div id="vs"></div><p id="status"></p>
 <div id="wrap"><div class="dead" id="d1"></div><div id="board"></div><div class="dead" id="d0"></div></div>
 <details class="box" open><summary>Chế độ và phòng chơi</summary><select id="mode"><option value="2">1v1 chung máy</option><option value="de">Bot dễ</option><option value="thuong">Bot thường</option><option value="kho">Bot khó</option></select>
 <button id="new">Ván mới</button>
@@ -115,7 +123,7 @@ body.img section[hidden]{display:none}
 <section id="keo" hidden>
 <select id="kmode"><option value="0">1v1 chung máy</option><option value="4">Bot dễ</option><option value="6">Bot thường</option><option value="8">Bot khó</option></select>
 <button id="kstart" class="on">Bắt đầu (10 giây)</button>
-<p id="ktime">Bấm càng nhiều càng thắng.</p>
+<div id="kvs"></div><p id="ktime">Bấm càng nhiều càng thắng.</p>
 <div id="rope"><span id="knot">🚩</span></div>
 <p id="kscore"></p>
 <button class="pull" id="p0">Người 1 KÉO</button><button class="pull" id="p1">Người 2 KÉO</button>
@@ -238,7 +246,27 @@ function five(i,p){
     return n>=5?1e6:open?10**n*open:0;
   }));
 }
+// Bảng ai đấu với ai
+function card(box,name,lines,go){
+  const d=document.createElement('div'),b=document.createElement('b');
+  b.textContent=name;d.append(b);if(go)d.className='go';
+  for(const t of lines){const x=document.createElement('div');x.textContent=t;d.append(x)}
+  if(box.children.length)box.append('VS');
+  box.append(d);
+}
+function vsbar(){
+  const box=$('vs'),lv=$('mode').value;box.replaceChildren();
+  const names=[me(),lv==='2'?'Người 2':'BOT '+{de:'dễ',thuong:'thường',kho:'khó'}[lv]];
+  if(conn){names[side]=me();names[1-side]=opp||'Đối thủ'}
+  else if(peer){names[side]=me();names[1-side]='Đang chờ...'}
+  const piece={caro:['X','O'],vua:['Trắng','Đen'],tuong:['Đỏ','Đen'],quan:['Hàng dưới','Hàng trên']}[game];
+  for(const k of[0,1]){
+    const stat=game==='caro'?'Đã đánh: '+cells.filter(c=>c==='XO'[k]).length:game==='quan'?'Điểm: '+oq.s[k]:'Đã ăn: '+dead[1-k].length+' quân';
+    card(box,names[k],['Quân: '+piece[k],k?'Đi sau':'Đi trước',stat],!over&&turn===k);
+  }
+}
 function draw(){
+  vsbar();
   if(game==='quan')return drawQuan();
   const b=$('board'),v=game==='vua',x=game==='tuong',w=v?8:x?9:N;
   for(const k of[0,1]){$('d'+k).hidden=game==='caro';$('d'+k).innerHTML=dead[k].join('<br>')}
@@ -439,7 +467,8 @@ function wire(c){
   });
   c.on('data',d=>{
     opp=d.n||opp;
-    if(d.t==='new'){show(d.g);start()}
+    if(d.t==='hi')return draw();
+    if(d.t==='new'){show(d.g);start();if(side===1)c.send({t:'hi',n:me()})}
     else if(turn!==side)act(d.m,true,d.k);
   });
   c.on('close',()=>{leave();$('net').textContent='Bạn chơi đã rời phòng.';start()});
@@ -491,7 +520,7 @@ function match(){
     c.on('data',d=>{
       if(done||my!==seq)return;
       if(d.t==='busy')next();
-      else if(d.t==='new'){stop();opp=d.n;side=1;wire(c);show(d.g);start();$('net').textContent='Đã ghép được! Bạn là người đi sau.'}
+      else if(d.t==='new'){stop();opp=d.n;side=1;wire(c);c.send({t:'hi',n:me()});show(d.g);start();$('net').textContent='Đã ghép được! Bạn là người đi sau.'}
     });
   };
   peer=new Peer();
@@ -509,9 +538,20 @@ $('mode').onchange=()=>{leave();start()};
 const myId=Math.random().toString(36).slice(2,8);
 let T=null,thost=false,ttopic='',tclock,theard=0;
 const rnd=a=>a[Math.random()*a.length|0],rooms=[0,1,2,3,4,5,6];
-// toạ độ trên ảnh 1344x756: khung phòng [x,y,rộng,cao] và cửa
-const BOX=[[84,54,394,280],[492,54,374,280],[880,54,380,280],[84,348,306,356],[402,464,286,236],[694,464,334,240],[1042,464,218,236]];
-const DOOR=[440,575,960,365,620,740,1085],HALL=400,START=[1215,HALL];
+// toạ độ trên ảnh 1344x756: khung phòng [x,y,rộng,cao], cửa, hành lang
+const MAPS=[
+  {name:'Nhà',src:'nha.jpg',hall:400,start:1215,door:[440,575,960,365,620,740,1085],
+   box:[[84,54,394,280],[492,54,374,280],[880,54,380,280],[84,348,306,356],[402,464,286,236],[694,464,334,240],[1042,464,218,236]]},
+  {name:'Trường học',src:'truong.jpg',hall:385,start:1240,door:[408,825,925,340,660,975,1095],
+   box:[[54,47,406,256],[468,47,408,256],[884,47,416,256],[54,448,336,262],[398,448,338,262],[736,448,302,262],[1046,448,246,262]]},
+  {name:'Bệnh viện',src:'benhvien.jpg',hall:385,start:1250,door:[265,670,1085,270,530,825,1080],
+   box:[[50,48,406,255],[466,48,412,255],[888,48,406,255],[50,452,323,256],[374,452,302,256],[678,452,300,256],[980,452,314,256]]}];
+let curMap=0,{box:BOX,door:DOOR,hall:HALL}=MAPS[0],START=[MAPS[0].start,MAPS[0].hall];
+function setMap(i){
+  curMap=i;const m=MAPS[i];
+  BOX=m.box;DOOR=m.door;HALL=m.hall;START=[m.start,m.hall];
+  $('tmap').querySelector('img').src=m.src;ghostHome();
+}
 let walked=0,arrive=0,spot=START,door=START[0],roll;
 const place=([x,y])=>({left:x/13.44+'%',top:y/7.56+'%'});
 function walk(r){
@@ -529,7 +569,7 @@ function tbegin(){
   const humans=T.list.filter(p=>!p.bot);
   T.ghost=null;
   T.list.forEach(p=>{p.room=null;p.out=false});
-  Object.assign(T,{phase:'count',left:5,opened:[],tries:T.n+1,win:''});tsync();
+  Object.assign(T,{map:Math.random()*MAPS.length|0,phase:'count',left:5,opened:[],tries:T.n+1,win:''});tsync();
 }
 function topen(r){
   if(T.opened.includes(r))return;
@@ -573,6 +613,7 @@ function trender(){
   if(!T)return;
   const me2=T.list.find(p=>p.id===myId),ghost=T.list.find(p=>p.id===T.ghost),am=T.ghost===myId,box=$('trooms');
   const playing=['hide','seek','end'].includes(T.phase);
+  const mi=MAPS[T.map]?T.map:0;if(mi!==curMap)setMap(mi);
   if(!T.opened||!T.opened.length){if(walked)ghostHome();else Object.assign($('ghost').style,place(START))}
   $('tmap').hidden=!playing;
   if(playing&&T.opened.length>walked){walked=T.opened.length;walk(T.opened[walked-1])}
@@ -580,7 +621,7 @@ function trender(){
   clearInterval(roll);
   let t='';
   if(T.phase==='lobby')t=(ttopic?'Mã phòng: '+ttopic.slice(-4)+'\n':'')+'Đang chờ: '+T.list.map(p=>p.name).join(', ')+'\n(tối đa '+(T.n+1)+' người, thiếu thì bot vào thay)';
-  else if(T.phase==='count')t='Bắt đầu sau '+T.left;
+  else if(T.phase==='count')t='Map: '+MAPS[mi].name+'\nBắt đầu sau '+T.left;
   else if(T.phase==='pick'){
     if(T.left>1){let i=0;const f=()=>$('tmsg').textContent='🎲 Đang chọn ma... '+T.left+'\n👻 '+T.list[i++%T.list.length].name;f();roll=setInterval(f,120)}
     else t='👻 '+ghost.name+' là MA!';
@@ -614,7 +655,7 @@ function tstart(host,code){
     if(!chat||!chat.connected){$('tmsg').textContent='Chưa kết nối được mạng, thử lại sau.';return}
     ttopic=room+'-tron-'+code;chat.subscribe(ttopic);
   }
-  if(host){T={phase:'lobby',n:+$('tn').value,list:[{id:myId,name:me()}]};tsync()}
+  if(host){T={phase:'lobby',n:3,list:[{id:myId,name:me()}]};tsync()}
   else $('tmsg').textContent='Đang vào phòng...';
   tclock=setInterval(ttick,1000);
 }
@@ -622,15 +663,51 @@ $('tbot').onclick=()=>{tstart(true);tbegin()};
 $('thost').onclick=()=>tstart(true,String(1000+Math.random()*9000|0));
 $('tjoin').onclick=()=>{const c=$('tcode').value.trim();if(/^\d{4}$/.test(c))tstart(false,c);else $('tmsg').textContent='Mã phòng gồm 4 số.'};
 $('tgo').onclick=tbegin;
+// Oẳn tù tì: 0 búa, 1 bao, 2 kéo
+const HAND=['✊ Búa','✋ Bao','✌️ Kéo'];
+let otopic='',O={mine:null,their:null,opp:'',id:'',a:0,b:0};
+const osay=t=>$('omsg').textContent=t;
+function oreset(code){
+  if(otopic&&chat)chat.unsubscribe(otopic);
+  otopic='';O={mine:null,their:null,opp:'',id:'',a:0,b:0};
+  if(!code){osay('Chọn Búa, Bao hoặc Kéo để chơi với bot');return}
+  if(!chat||!chat.connected){osay('Chưa kết nối được mạng, thử lại sau.');return}
+  otopic=room+'-oan-'+code;chat.subscribe(otopic);
+  osay('Mã phòng: '+code+'\nKhi cả hai đã vào phòng, hãy chọn tay.');
+}
+function oend(){
+  if(O.mine===null||O.their===null)return;
+  const d=(O.mine-O.their+3)%3,name=O.opp||'BOT';
+  if(d===1)O.a++;else if(d===2)O.b++;
+  osay(me()+': '+HAND[O.mine]+'\n'+name+': '+HAND[O.their]+'\n'+(d?'🏆 '+(d===1?me():name)+' thắng!':'Hòa!')+'\nTỉ số '+O.a+' - '+O.b);
+  if(d)beep(784,0,.25);
+  O.mine=O.their=null;
+}
+function ohandle(m){
+  if(m.id===myId||(O.id&&m.id!==O.id)||![0,1,2].includes(m.c))return;
+  O.id=m.id;O.opp=String(m.name).slice(0,16);O.their=m.c;
+  if(O.mine===null)osay(O.opp+' đã chọn xong. Tới lượt bạn!');else oend();
+}
+document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{
+  const c=+x.dataset.c;
+  if(otopic){
+    if(O.mine!==null)return;
+    O.mine=c;chat.publish(otopic,JSON.stringify({id:myId,name:me(),c}));
+    if(O.their===null)osay('Bạn chọn '+HAND[c]+'. Đang chờ người kia...');else oend();
+  }else{O.mine=c;O.their=Math.random()*3|0;oend()}
+});
+$('obot').onclick=()=>oreset();
+$('ohost').onclick=()=>oreset(String(1000+Math.random()*9000|0));
+$('ojoin').onclick=()=>{const c=$('ocode').value.trim();if(/^\d{4}$/.test(c))oreset(c);else osay('Mã phòng gồm 4 số.')};
 function show(g){
-  if(!['rubik','keo','tron'].includes(g))game=g;
-  if(g!=='tron')tquit();$('tron').hidden=g!=='tron';
-  $('rubik').hidden=g!=='rubik';$('keo').hidden=g!=='keo';$('play').hidden=['rubik','keo','tron'].includes(g);
+  if(!['rubik','keo','tron','oan'].includes(g))game=g;
+  if(g!=='tron')tquit();if(g!=='oan')oreset();$('oan').hidden=g!=='oan';$('tron').hidden=g!=='tron';
+  $('rubik').hidden=g!=='rubik';$('keo').hidden=g!=='keo';$('play').hidden=['rubik','keo','tron','oan'].includes(g);
   kreset();
   document.querySelectorAll('#tabs button').forEach(x=>x.className=x.dataset.g===g?'on':'');
 }
 document.querySelectorAll('#tabs button').forEach(x=>x.onclick=()=>{
-  if(!['rubik','keo','tron'].includes(x.dataset.g)&&x.dataset.g!==game){leave();show(x.dataset.g);start()}else show(x.dataset.g);
+  if(!['rubik','keo','tron','oan'].includes(x.dataset.g)&&x.dataset.g!==game){leave();show(x.dataset.g);start()}else show(x.dataset.g);
 });
 // Rubik: mỗi mặt gồm [hướng ra, hướng phải, hướng xuống, màu, vị trí trên hình trải]
 const F={
@@ -686,6 +763,9 @@ function kreset(){
   clearInterval(loop);running=false;pulls=[0,0];kpaint();
   const rate=+$('kmode').value;
   $('p1').textContent=rate?'BOT':'Người 2 KÉO';$('p1').disabled=!!rate;
+  $('kvs').replaceChildren();
+  card($('kvs'),me(),['Kéo bên trái']);
+  card($('kvs'),rate?'BOT':'Người 2',['Kéo bên phải',rate?rate+' click/giây':'Tự bấm']);
   $('ktime').textContent='Bấm càng nhiều càng thắng.';
 }
 function kgo(){
@@ -720,7 +800,7 @@ if(i<0)p.textContent=t;
 else{const n=document.createElement('b'),m=document.createElement('div');n.textContent=t.slice(0,i);n.style.color='#e8590c';m.textContent=t.slice(i+2);p.append(n,m)}$('log').append(p);while($('log').children.length>60)$('log').firstChild.remove();$('log').scrollTop=1e9}
 if(chat){
   chat.on('connect',()=>{chat.subscribe(room);say('Đã vào chat chung.')});
-  chat.on('message',(t,m)=>{if(t===ttopic){try{thandle(JSON.parse(m))}catch(e){}return}if(t!==room)return;const x=String(m).slice(0,150);say(x);if(x.startsWith('📢 ADMIN: '))shout(x);for(const k in EV)if(x===EV[k][0])weather(k)});
+  chat.on('message',(t,m)=>{if(t===ttopic){try{thandle(JSON.parse(m))}catch(e){}return}if(t===otopic){try{ohandle(JSON.parse(m))}catch(e){}return}if(t!==room)return;const x=String(m).slice(0,150);say(x);if(x.startsWith('📢 ADMIN: '))shout(x);for(const k in EV)if(x===EV[k][0])weather(k)});
 }else say('Không tải được chat.');
 const send=()=>{const t=$('msg').value.trim();
   // lệnh bí mật: không gửi lên chat
