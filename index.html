@@ -187,6 +187,22 @@ section#boba[hidden]{display:none}
 @keyframes lunge{from{transform:scale(.4)}60%{transform:scale(1.25)}to{transform:scale(1)}}
 @keyframes shake{25%{transform:translate(-6px,3px)}75%{transform:translate(6px,-3px)}}
 @media (prefers-reduced-motion:reduce){#bend.scare #bendart{animation:none}}
+#boba>#bfilm{position:absolute;inset:0;z-index:5;max-width:none;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#000;color:#f1f3f5;overflow:hidden}
+#boba>#bfilm[hidden]{display:none}
+#bfart{width:100%;max-width:460px;max-height:68%;border-radius:12px}
+#bftext{margin:0;min-height:3.2em;max-width:420px;font-size:17px;line-height:1.5;animation:bfin .5s both}
+#boba #bfilm #bfskip{position:absolute;right:12px;bottom:12px;z-index:2;background:#ffffff1f;color:#fff;border:1px solid #fff5;box-shadow:none;font-size:14px;padding:8px 14px}
+@keyframes bfin{from{opacity:0}to{opacity:1}}
+#bfilm.zoom #bfart{animation:bfzoom 2s ease-out both}
+@keyframes bfzoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+#bfilm.beat #bfart{animation:bfbeat .9s infinite}
+@keyframes bfbeat{12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}}
+#boba>#bfilm.jump{padding:0}
+#bfilm.jump #bfart{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;animation:bfjump .28s cubic-bezier(.2,1.6,.4,1) both,bfshake .09s .28s infinite}
+#bfilm.jump #bftext{position:absolute;bottom:56px;min-height:0;font-size:30px;font-weight:900;color:#ff3b3b;text-shadow:0 0 12px #000,0 0 4px #000}
+@keyframes bfjump{from{transform:scale(.15)}to{transform:scale(1.12)}}
+@keyframes bfshake{25%{transform:scale(1.12) translate(-10px,6px) rotate(-1.5deg)}50%{transform:scale(1.18) translate(8px,-7px)}75%{transform:scale(1.12) translate(-6px,-5px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){#bftext,#bfilm #bfart{animation:none!important}}
 #bnote{position:absolute;left:8px;right:8px;top:52px;z-index:2;background:#fff8e1;color:#1b1f3b;border-radius:12px;padding:10px 14px;text-align:left;font-size:14px;width:auto;max-height:70%;overflow:auto}
 /* Cần gạt ảo */
 .joy{position:relative;width:120px;height:120px;margin:6px auto;border-radius:50%;background:#8883;border:3px solid #e9c37a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
@@ -250,7 +266,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <img src="logo.png" alt="Logo Sân Chơi Dân Gian" width="110" height="110">
 <h1>Sân Chơi Dân Gian</h1>
 <p id="myname">👋 Xin chào, <input id="name" maxlength="16" readonly></p>
-<details id="tabs" class="box" open><summary>Chọn trò chơi</summary><div class="tiles"><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="quan">Ô ăn quan</button><button data-g="tron">Trốn tìm</button><button data-g="oan">Oẳn tù tì</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button><button data-g="nhay">Ếch nhảy</button><button data-g="sau">Cá sấu lên bờ</button><button data-g="nieu">Đập niêu</button><button data-g="day">Nhảy dây</button><button data-g="de">Bắt dê</button><button data-g="thuyen">Đua thuyền</button><button data-g="boba">Trà sữa đêm</button><button data-g="doan">Đoán từ</button></div></details>
+<details id="tabs" class="box" open><summary>Chọn trò chơi</summary><div class="tiles"><button data-g="caro">Cờ caro</button><button data-g="vua">Cờ vua</button><button data-g="tuong">Cờ tướng</button><button data-g="quan">Ô ăn quan</button><button data-g="tron">Trốn tìm</button><button data-g="oan">Oẳn tù tì</button><button data-g="rubik">Rubik 3x3</button><button data-g="keo">Kéo co</button><button data-g="nhay">Ếch nhảy</button><button data-g="sau">Cá sấu lên bờ</button><button data-g="nieu">Đập niêu</button><button data-g="day">Nhảy dây</button><button data-g="de">Bắt dê</button><button data-g="thuyen">Đua thuyền</button></div><p style="margin:16px 0 0;font-weight:800;font-size:17px">✨ Trò chơi hiện đại</p><div class="tiles"><button data-g="doan">Đoán từ</button><button id="t4open">Tab 04</button><button data-g="boba">Trà sữa đêm</button></div></details>
 
 <section id="tron" hidden>
 <p>👻 1 ma, tối đa 3 người trốn, map ngẫu nhiên</p>
@@ -308,8 +324,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div id="mnet"><button id="mhost">Tạo phòng</button> <input id="mcode" maxlength="4" inputmode="numeric" placeholder="Mã phòng" style="width:100px"> <button id="mjoin">Vào phòng</button> <button id="qthuyen">🎲 Ghép ngẫu nhiên</button><p id="mroom" style="font-weight:700"></p></div>
 </section>
 <section id="boba" hidden>
-<div id="bhead"><button id="bexit" aria-label="Thoát trò chơi">✕</button><p id="bhud" aria-live="polite"></p><button id="bhelp" aria-expanded="false">📖 Sổ tay</button></div>
-<div id="bnote" hidden><b>Dấu hiệu quái vật đêm nay:</b><ul id="bbook"></ul>Người thì chớp mắt, mắt nâu, có nốt ruồi má trái (khách quen); quái vật không chớp mắt. Khách người: pha đúng món. Quái vật: đóng cửa cuốn, hoặc bán ly có Muối thánh, Tỏi nghiền. Đừng bao giờ bán ly thường cho nó.</div>
+<div id="bhead"><button id="bexit" aria-label="Thoát trò chơi">✕</button><p id="bhud" aria-live="polite"></p><b id="btime" aria-label="Thời gian còn lại"></b><button id="bhelp" aria-expanded="false">📖 Sổ tay</button></div>
+<div id="bnote" hidden><b>Dấu hiệu quái vật đêm nay:</b><ul id="bbook"></ul><b>Khuôn mặt khách quen:</b><div id="bfaces"></div>Người thì chớp mắt, mắt nâu, có nốt ruồi má trái (khách quen); quái vật lạ mặt không chớp mắt, còn kẻ bắt chước có thể chớp mắt y như người, hãy soi kỹ từng chi tiết. Khách người: pha đúng món. Quái vật: đóng cửa cuốn, hoặc bán ly có Muối thánh, Tỏi nghiền. Đừng bao giờ bán ly thường cho nó.</div>
 <svg id="bart" viewBox="0 0 300 200" role="img" aria-label="Khách đang đứng sau quầy kính"></svg>
 <p id="bsay"></p><p id="blog" aria-live="polite"></p>
 <div id="bwork"><svg id="bcup" viewBox="0 0 80 130" role="img"></svg>
@@ -317,6 +333,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div id="bacts"><button id="bsell">🥤 Bán ly</button><button id="bno">✋ Từ chối</button><button id="bshut"></button></div>
 <button id="bgo" class="on" hidden></button>
 <div id="bend" hidden role="dialog" aria-label="Kết thúc"><svg id="bendart" viewBox="0 0 300 200" aria-hidden="true"></svg><h2 id="bendtitle"></h2><p id="bendtext"></p><p id="bendcount"></p><button id="bagain" class="on">Chơi lại từ đêm 1</button> <button id="bleave">Thoát</button></div>
+<div id="bfilm" hidden role="dialog" aria-label="Đoạn phim cốt truyện"><svg id="bfart" viewBox="0 0 300 200" aria-hidden="true"></svg><p id="bftext" aria-live="assertive"></p><button id="bfskip">Bỏ qua ⏭</button></div>
 <canvas id="bstatic" width="120" height="220" hidden aria-hidden="true"></canvas>
 </section>
 <section id="doan" hidden>
@@ -347,6 +364,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <p><b>🐉 Đua thuyền:</b> Chèo TRÁI, PHẢI luân phiên. Chèo một bên hai lần thì thuyền chậm lại.</p>
 <p><b>🥤 Trà sữa đêm:</b> Khách là người thì pha đúng món. Gặp quái vật thì đóng cửa cuốn hoặc bán ly có Muối thánh, Tỏi nghiền.</p>
 <p><b>🔮 Đoán từ:</b> Gõ từ để đoán từ bí mật. Hạng càng nhỏ càng gần, #1 là trúng.</p>
+<p><b>🖥️ Tab 04:</b> Sống sót qua ca đêm 5 phút, xong nhiệm vụ 3 màn rồi chọn Tắt nguồn.</p>
 </details>
 
 <div id="disco" hidden></div>
@@ -952,7 +970,9 @@ function show(g){
   $('rubik').hidden=g!=='rubik';$('keo').hidden=g!=='keo';$('play').hidden=['rubik','keo','tron','oan','nhay','sau','nieu','day','de','thuyen','boba','doan'].includes(g);
   kreset();
   $('nhay').hidden=g!=='nhay';nstop();$('sau').hidden=g!=='sau';sstop();mopen(g);$('doan').hidden=g!=='doan';$('boba').hidden=g!=='boba';document.body.style.overflow=g==='boba'?'hidden':'';
-  if(g==='boba'){bfull='';bdraw()}
+  if(g!=='boba'){bfstop()}else{bfull='';bdraw();
+    // mở đầu cốt truyện khi bắt đầu từ đêm 1
+    if(B.night===0&&B.n===0&&!B.over)bfilm(INTRO(),()=>{if(B.c)B.c.t=Date.now();bfull='';bdraw()})}
   clearTimeout(timer);
   if(!$('play').hidden&&!conn&&!over&&turn===1&&$('mode').value!=='2')timer=setTimeout(bot,200);
   document.querySelectorAll('#tabs button').forEach(x=>x.className=x.dataset.g===g?'on':'');
@@ -1616,7 +1636,8 @@ picture.saved?paint(picture.saved):picture();
 const BO={size:['Ly vừa','Ly lớn'],ice:['Ít đá','Nhiều đá'],tea:['Hồng trà','Trà xanh','Ô long','Sữa tươi'],top:['Trân châu đen','Trân châu trắng','Thạch dừa','Pudding trứng','Kem cheese'],sp:['Không','Muối thánh','Tỏi nghiền']};
 const BLABEL={size:'Ly',ice:'Đá',tea:'Cốt trà',top:'Topping',sp:'Đồ trừ tà'};
 const SIGNS={neck:'Thực thể bóng đêm: người cao lêu nghêu, cổ dài, mặt trắng bệch',eyes:'Đồng tử giãn to đen ngòm',speech:'Gọi món đều đều như máy, dùng từ sai lệch',mole:'Kẻ bắt chước: thiếu nốt ruồi má trái',eyecolor:'Kẻ bắt chước: sai màu mắt (người thì mắt nâu)',inside:'Kẻ bắt chước: mặc ngược áo, lòi nhãn trước ngực',scar:'Có vết rách nhỏ trên da',shadow:'Ngụy trang hoàn hảo: đẹp lạ thường nhưng không có bóng đổ',hidden:'Ngụy trang hoàn hảo: đẹp lạ thường, chỉ lộ khi thử Bột tỏi đen hoặc Thạch bạc hà'};
-const N1=['neck','eyes','speech','mole'],N2=[...N1,'eyecolor','inside','scar','shadow'];
+Object.assign(SIGNS,{moleside:'Kẻ bắt chước: nốt ruồi nằm nhầm bên (người thật ở bên trái màn hình)',noblink:'Kẻ bắt chước: giống hệt nhưng không bao giờ chớp mắt',slit:'Kẻ bắt chước: con ngươi dọc như mắt mèo',fang:'Kẻ bắt chước: lộ hai răng nanh nhỏ'});
+const N1=['neck','eyes','speech','mole','moleside'],N2=[...N1,'eyecolor','inside','scar','shadow','noblink','slit','fang'];
 const NIGHTS=[{kpi:180,signs:N1},{kpi:220,signs:N2},{kpi:240,signs:[...N2,'hidden']}];
 // khách quen: người thật ai cũng mắt nâu, có nốt ruồi má trái
 const TYPES={
@@ -1639,6 +1660,7 @@ function bnext(){
     return bdraw();
   }
   B.make={size:null,ice:null,tea:null,tea2:null,top:null,top2:null,sp:'Không'};
+  B.left=60;btime();
   // khách cuối của đêm cuối có thể là Chúa Tể Quái Vật
   if(B.night===2&&B.n===11&&Math.random()<bossRate){B.c=bboss();btab(0);return bdraw()}
   const monster=Math.random()<.35;
@@ -1652,6 +1674,24 @@ function bnext(){
   B.c={monster,tell,type,kind,order,say,who:kind==='shade'?'Người lạ':kind==='perfect'?'Khách lạ':TYPES[type].name,mood:'normal',warned:false,smoke:false,shut:false,react:'',t:Date.now()};
   btab(0);bdraw();
 }
+// mỗi khách chỉ chờ 60 giây
+function btime(){$('btime').textContent=B&&B.c&&!B.over?'⏳'+B.left+'s':'';$('btime').style.color=B&&B.left<=10?'#ff6b6b':'#ffe08a'}
+setInterval(()=>{
+  if(!B||!B.c||B.over||B.busy||$('boba').hidden||!$('bfilm').hidden||document.hidden)return;
+  B.left--;btime();
+  if(B.left<=10&&B.left>0)beep(900,0,.05);
+  if(B.left>0)return;
+  if(B.c.monster)blose('⏰ Để nó chờ quá lâu! '+EATEN);
+  else bdone('⏰ Khách chờ lâu quá nên bỏ đi. Không được đồng nào.',0,'sad','Lâu quá, mình đi đây!');
+},1000);
+// sổ tay: chân dung và đặc điểm nhận dạng của từng khách
+const FACES={hocsinh:'Tóc đen, mái lệch che trán. Không đeo kính.',vanphong:'Kính gọng chữ nhật đen, có quầng thâm dưới mắt.',shipper:'Đội mũ bảo hiểm vàng, có quai cài dưới cằm.',baco:'Tóc bạc búi cao, kính tròn gọng vàng, nhiều nếp nhăn.',hiphop:'Tóc tím, mũ đen lưỡi trai đỏ, khuyên tai vàng.'};
+function bfaces(){
+  $('bfaces').innerHTML=Object.keys(TYPES).map(k=>{
+    const c={type:k,kind:'copy',mood:'normal',tell:null},t=TYPES[k],hy=82;
+    return '<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><svg viewBox="92 30 116 104" width="76" height="68" style="flex:none;background:#2d2a55;border-radius:10px">'+hairBack(c,hy,t.hair)+E(112,hy+6,6,10,t.skin)+E(188,hy+6,6,10,t.skin)+E(150,hy+3,38,43,t.skin)+face(c,hy,t.skin)+hairFront(c,hy,t.hair)+'</svg><span><b>'+t.name+'</b><br>'+FACES[k]+'</span></div>';
+  }).join('')+'<p><b>Ai cũng có:</b> mắt nâu, biết chớp mắt, nốt ruồi trên má (bên trái màn hình). Nhưng đủ cả ba vẫn chưa chắc là người: còn phải xem con ngươi, răng, da và áo.</p>';
+}
 // ---- 4 kết thúc và trùm cuối ----
 let bossRate=.2,bnoise=0;
 const ENDINGS={
@@ -1659,17 +1699,95 @@ const ENDINGS={
   2:['👹 Ending 2: Mồi Ngon Đêm Muộn','Tiếng cười man rợ vang lên. Tấm kính quầy vỡ tung, và nó lao thẳng về phía bạn…'],
   3:['⭐ Ending 3: Hoang Tưởng Quá Độ','Sáng hôm sau quán nhận cả loạt đánh giá 1 sao vì phục vụ tệ hại. Bạn bị đuổi việc ngay và phải đền tiền ly trà.'],
   4:['🪙 Ending bí mật: Đối Tác Bóng Đêm','Hắn nhấp một ngụm, gật gù: “Ngon.” Một đồng xu cổ nằm lại trên bàn. Từ đêm đó, không con quái vật nào dám bén mảng tới quán nữa.']};
+// tiếng hét: 3 dao động răng cưa rung + tiếng nhiễu chói + tiếng nện trầm
 function scream(){
   if(!ac||muted)return;
-  for(const f of[620,655,930]){
-    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
-    o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.35,t+1.1);
-    g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);
+  const t=ac.currentTime,out=ac.createDynamicsCompressor();out.connect(ac.destination);
+  const vol=(v,d)=>{const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(out);return g};
+  for(const f of[620,655,1240]){
+    const o=ac.createOscillator(),l=ac.createOscillator(),depth=ac.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.6,t+.15);o.frequency.exponentialRampToValueAtTime(f*.4,t+1.4);
+    l.frequency.value=28;depth.gain.value=f*.09;l.connect(depth).connect(o.frequency);
+    o.connect(vol(.16,1.4));o.start(t);l.start(t);o.stop(t+1.4);l.stop(t+1.4);
   }
+  const buf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ac.createBufferSource();n.buffer=buf;n.connect(vol(.3,.9));n.start(t);
+  beep(55,0,.8,'square');
 }
+const thump=at=>{beep(62,at,.16,'sine');beep(48,at+.17,.2,'sine')};
+// ---- đoạn phim: mở đầu và cảnh kết ----
+var bftimer=0,bfdone=null;
+function bfilm(scenes,done){
+  clearTimeout(bftimer);bfdone=done;$('bfilm').hidden=false;
+  let i=0;
+  const step=()=>{
+    const f=scenes[i++];if(!f)return bfend();
+    const box=$('bfilm'),t=$('bftext');
+    box.className='';$('bfart').innerHTML=f.art;$('bfart').setAttribute('preserveAspectRatio',f.cls==='jump'?'xMidYMid slice':'xMidYMid meet');
+    t.textContent=f.text||'';t.style.animation='none';void t.offsetWidth;t.style.animation='';
+    box.className=f.cls||'';f.sfx&&f.sfx();
+    bftimer=setTimeout(step,f.ms);
+  };
+  step();
+}
+function bfstop(){clearTimeout(bftimer);bfdone=null;$('bfilm').hidden=true;$('bfilm').className=''}
+function bfend(){const done=bfdone;bfstop();done&&done()}
+const sky=c=>`<rect width="300" height="200" fill="${c}"/>`;
+const txt=(x,y,t,size,fill,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${fill}" ${extra}>${t}</text>`;
+const eyes=(x,y,r,col='#ff2b2b')=>E(x-r*3,y,r*2.4,r*1.6,col+'33')+E(x+r*3,y,r*2.4,r*1.6,col+'33')+E(x-r*3,y,r,r*.6,col)+E(x+r*3,y,r,r*.6,col);
+const shop=()=>sky('#0b1030')+E(255,35,18,18,'#fff3bf')+E(248,30,16,16,'#0b1030')+E(40,30,1.5,1.5,'#fff')+E(110,18,1,1,'#fff')+E(190,40,1.5,1.5,'#fff')+
+  P('M0 170H300V200H0Z','#1b1f3b')+P('M70 170V70H230V170Z','#5c3b6e')+P('M60 72L80 46H220L240 72Z','#ff8fab')+
+  '<rect x="90" y="52" width="120" height="16" rx="4" fill="#1b1f3b"/>'+txt(150,64,'TRÀ SỮA ĐÊM',11,'#ffd766','font-weight="bold"')+
+  '<rect x="86" y="86" width="80" height="56" rx="4" fill="#ffd766"/><rect x="182" y="96" width="34" height="74" rx="3" fill="#2b1b3f"/>'+
+  E(126,116,11,11,'#3a2415')+P('M108 142q2-18 18-18t18 18Z','#3a2415')+L('M22 170V90h18','#495057',4)+E(40,94,7,5,'#fff3bf')+P('M40 96L22 170H66Z','#fff3bf22');
+const radio=()=>sky('#140c0c')+P('M0 150H300V200H0Z','#4a2c17')+'<rect x="70" y="70" width="160" height="85" rx="10" fill="#8a5a32" stroke="#c9945c" stroke-width="3"/>'+
+  E(112,112,28,28,'#2b1a0e')+E(112,112,18,18,'#503620')+'<rect x="152" y="86" width="64" height="20" rx="3" fill="#ffe8a3"/>'+L('M188 88v16','#c81e1e',2)+
+  E(166,130,8,8,'#2b1a0e')+E(200,130,8,8,'#2b1a0e')+L('M200 70L238 22','#adb5bd',3)+L('M56 88q-14 24 0 48M40 76q-22 36 0 72M244 88q14 24 0 48M260 76q22 36 0 72','#ff6b6b',3)+
+  txt(150,40,'● BẢN TIN KHẨN',15,'#ff6b6b','font-weight="bold"');
+const stalker=()=>sky('#05060f')+'<rect x="50" y="15" width="200" height="185" fill="#101a33" stroke="#3b2f55" stroke-width="8"/>'+
+  P('M95 200q0-62 35-70q-24-12-24-45q0-40 44-40t44 40q0 33-24 45q35 8 35 70Z','#000')+eyes(150,84,5)+L('M134 108q16 10 32 0','#ff2b2b',2)+L('M70 30L120 190M95 30L135 150','#ffffff14',6);
+// gương mặt con quái (dùng cho cảnh hù)
+const ghoul=()=>sky('#000')+P('M62 0H238L262 200H38Z','#07070a')+
+  P('M150 12C94 12 78 56 82 96C86 146 118 192 150 194C182 192 214 146 218 96C222 56 206 12 150 12Z','#cfd8cc')+
+  P('M150 12C94 12 78 56 82 96C86 146 118 192 150 194C120 170 104 130 104 90C104 50 120 22 150 12Z','#9fab9f')+
+  E(119,80,23,19,'#050505','transform="rotate(14 119 80)"')+E(181,80,23,19,'#050505','transform="rotate(-14 181 80)"')+eyes(150,82,0,'#000000')+
+  E(121,82,9,9,'#ff1f1f55')+E(179,82,9,9,'#ff1f1f55')+E(121,82,3.5,3.5,'#ff2b2b')+E(179,82,3.5,3.5,'#ff2b2b')+
+  L('M108 96q-4 18 2 32M122 99l-3 20M192 96q5 16-1 34M100 66l-14-12M204 64l12-14M140 30l8 22-6 14','#3f4a45',1.6)+
+  P('M96 122Q150 132 204 122Q196 184 150 188Q104 184 96 122Z','#120000')+
+  P('M98 123l8 22 7-19 8 26 8-22 9 25 8-23 8 27 9-25 8 22 8-26 7 20 7-23 5-6Q150 134 96 122Z','#f1ead2')+
+  P('M108 166l8-18 7 24 9-17 8 22 10-20 9 19 8-23 8 17 7-19 9 12Q180 188 150 189Q122 187 108 166Z','#e6dcc0')+
+  E(144,108,3,7,'#222')+E(158,108,3,7,'#222')+
+  L('M100 30Q70 90 84 198M118 18Q92 60 96 110M200 30Q232 96 214 198M182 18Q212 66 204 112M150 12q-6 20-22 30','#0a0a0d',6);
+const cracks=()=>L('M150 100L20 8M150 100L285 20M150 100L296 150M150 100L190 200M150 100L50 196M150 100L4 108M150 100L160 0M92 60L122 34 188 42 222 76 212 138 160 162 94 142 78 96Z','#ffffffaa',1.4);
+const INTRO=()=>[
+  {art:shop(),text:'22:00. Bạn nhận ca đêm đầu tiên ở quán trà sữa cuối con phố vắng.',ms:1900,cls:'zoom',sfx:()=>beep(196,0,.9,'sine')},
+  {art:radio(),text:'📻 “…thực thể giả dạng người đang trà trộn vào khu dân cư. Chúng không chớp mắt…”',ms:2100,cls:'zoom',sfx:()=>{for(let i=0;i<7;i++)beep(300+Math.random()*500,i*.11,.07,'square')}},
+  {art:stalker(),text:'Đủ KPI. Sống đến sáng. Đừng bán nhầm cho nó.',ms:1800,cls:'beat',sfx:()=>{thump(0);thump(.9)}}];
+const hu=(text,ms)=>({art:ghoul()+(ms>900?cracks():''),text,ms,cls:'jump',sfx:()=>{scream();try{navigator.vibrate?.([250,60,350])}catch(e){}}});
+const dark=(ms,text,art='',sfx)=>({art:sky('#000')+art,text,ms,sfx,cls:'zoom'});
+const FILMS={
+  1:()=>{const day=endArt(1);return[
+    {art:day,text:'06:00. Trời sáng. Quản lý đến nhận ca, cười thật tươi: “Em làm tốt lắm.”',ms:2600,cls:'zoom',sfx:()=>[523,659,784].forEach((f,i)=>beep(f,i*.18,.3))},
+    {art:day,text:'…Khoan. Từ nãy tới giờ, quản lý chưa chớp mắt lần nào.',ms:2400,cls:'beat',sfx:()=>{thump(0);thump(.8);thump(1.5)}},
+    hu('CHỚP!',650),
+    {art:day,text:'Bạn dụi mắt. Quản lý vẫn cười hiền: “Tối mai… đi làm đúng giờ nha.”',ms:2800}]},
+  2:()=>[
+    dark(1700,'Rầm… rầm… Có thứ gì đang gõ vào kính.','',()=>{thump(0);thump(.7);thump(1.2)}),
+    dark(1500,'Đèn tắt phụt.',eyes(150,100,2),()=>{thump(0);thump(.5);thump(.9)}),
+    dark(900,'',eyes(150,100,5)),
+    dark(500,''),
+    hu('BẮT ĐƯỢC RỒI!',1700)],
+  3:()=>[
+    {art:endArt(3),text:'Đánh giá 1 sao đổ về liên tục. Bạn mất việc.',ms:2400,cls:'zoom',sfx:()=>beep(160,0,.5,'sawtooth')},
+    dark(2600,'Một tin nhắn mới, từ số lạ:',txt(150,95,'“Người thật đi hết rồi.',17,'#fff')+txt(150,122,'Còn mình vẫn đứng trước nhà bạn.”',15,'#ff6b6b'),()=>{beep(1200,0,.08);beep(1200,.14,.08);thump(1.2);thump(1.9)}),
+    hu('MỞ CỬA!',1200)],
+  4:()=>[
+    {art:endArt(4),text:'Đồng xu cổ trên quầy bỗng ấm lên…',ms:2000,cls:'zoom',sfx:()=>beep(880,0,1,'sine')},
+    dark(3000,'Ngoài phố, hàng trăm con mắt mở ra… rồi đồng loạt cúi đầu.',[[50,50,3],[130,35,2],[240,55,3.5],[85,105,2],[200,115,2.5],[45,160,2.5],[150,150,4],[255,165,2]].map(e=>eyes(...e)).join(''),()=>{thump(0);thump(1);thump(2)})]};
 function endArt(n){
   if(n===1)return '<rect width="300" height="200" fill="#ffd8a8"/>'+E(150,150,55,55,'#ffe066')+L('M150 70V45M90 95L70 75M210 95L230 75M60 150H35M240 150H265','#f59f00',6)+P('M0 150H300V200H0Z','#8fbc6a')+P('M30 150V80H100V150Z','#c9793f')+P('M22 82L65 55 108 82Z','#8a3b1c')+P('M52 150v-40h26v40Z','#5e300f')+E(200,128,12,12,'#ffd8b0')+P('M185 172q0-34 15-34t15 34Z','#1c7ed6')+L('M195 130q5 5 10 0','#7a2a1a',2);
-  if(n===2)return bart()+L('M150 95L40 10M150 95L270 25M150 95L290 150M150 95L200 200M150 95L60 195M150 95L5 110M150 95L150 0M95 55L120 30 190 40 220 75 215 140 160 160 90 140 80 90Z','#ffffffcc',1.6);
+  if(n===2)return ghoul()+cracks();
   if(n===3)return '<rect width="300" height="200" fill="#495057"/><rect x="60" y="30" width="180" height="140" rx="14" fill="#fff"/><text x="150" y="82" text-anchor="middle" font-size="34" fill="#f59f00">★☆☆☆☆</text><text x="150" y="118" text-anchor="middle" font-size="15" fill="#222">“Bị tạt muối vào trà!”</text><text x="150" y="148" text-anchor="middle" font-size="18" font-weight="bold" fill="#c81e1e">BẠN BỊ ĐUỔI VIỆC</text>';
   return '<rect width="300" height="200" fill="#160a24"/>'+E(150,100,88,88,'#ffd43b22')+E(150,100,62,62,'#b8860b')+E(150,100,52,52,'#e3b341')+'<rect x="132" y="82" width="36" height="36" fill="#160a24" stroke="#8a6508" stroke-width="4"/>'+L('M150 56v14M150 130v14M106 100h14M180 100h14','#8a6508',5);
 }
@@ -1679,8 +1797,8 @@ function bend(n){
   try{seen=JSON.parse(localStorage.getItem('endings')||'[]');if(!seen.includes(n))seen.push(n);localStorage.setItem('endings',JSON.stringify(seen))}catch(e){seen=[n]}
   const box=$('bend');box.hidden=false;box.className=n===2?'scare':'';
   $('bendart').innerHTML=endArt(n);$('bendtitle').textContent=ENDINGS[n][0];
-  $('bendtext').textContent=ENDINGS[n][1];$('bendcount').textContent='Đã mở '+seen.length+'/4 kết thúc';
-  if(n===2){scream();bstatic()}else[523,659,784].forEach((f,i)=>beep(f,i*.18,.3));
+  $('bendtext').textContent=ENDINGS[n][1]+((n===2||n===3)&&B.why?' '+B.why:'');$('bendcount').textContent='Đã mở '+seen.length+'/4 kết thúc';
+  bfilm(FILMS[n](),n===2?bstatic:null);
 }
 // nhiễu sóng: hạt mờ, tự tắt sau 2 giây
 function bstatic(){
@@ -1695,10 +1813,11 @@ function bstatic(){
   };
   frame();if(!still)bnoise=setInterval(frame,100);
 }
-function bclose(){clearInterval(bnoise);$('bend').hidden=true;$('bstatic').hidden=true}
+function bclose(){bfstop();clearInterval(bnoise);$('bend').hidden=true;$('bstatic').hidden=true}
 // đuổi nhầm người thật đủ 3 lần thì bị đuổi việc
 function bmistake(msg,money,react,shut){
   B.paranoid++;
+  B.why='🔍 Đó là người thật: không có dấu hiệu nào trong sổ tay đêm nay.';msg+=' '+B.why;
   bdone(msg+' (Đuổi nhầm '+B.paranoid+'/3)',money,'sad',react,shut,B.paranoid>=3?()=>bend(3):null);
 }
 function bboss(){
@@ -1728,8 +1847,8 @@ function face(c,hy,skin){
       h+=L(`M${x-8} ${hy+2}Q${x} ${hy-8} ${x+8} ${hy+2}`,'#2a160c',3);
     }else{
       const big=c.tell==='eyes',r=big?6:4;
-      const lid=c.monster?'':'<animate attributeName="ry" values="6;6;.6;6" keyTimes="0;.92;.96;1" dur="3.2s" repeatCount="indefinite"/>';
-      h+=`<ellipse cx="${x}" cy="${hy}" rx="9" ry="6" fill="#fff">${lid}</ellipse>`+E(x,hy,r,big?6:4.5,big?'#0a0505':iris)+(big?'':E(x,hy,2,2.4,'#120a06'))+E(x-1.8,hy-2,1.5,1.5,'#fff')+L(`M${x-10} ${hy-3}Q${x} ${hy-10} ${x+10} ${hy-3}`,'#2a160c',c.kind==='perfect'?2.6:1.8);
+      const lid=c.monster&&(c.kind!=='copy'||c.tell==='noblink')?'':'<animate attributeName="ry" values="6;6;.6;6" keyTimes="0;.92;.96;1" dur="3.2s" repeatCount="indefinite"/>';
+      h+=`<ellipse cx="${x}" cy="${hy}" rx="9" ry="6" fill="#fff">${lid}</ellipse>`+E(x,hy,r,big?6:4.5,big?'#0a0505':iris)+(big?'':E(x,hy,c.tell==='slit'?.9:2,c.tell==='slit'?4.6:2.4,'#120a06'))+E(x-1.8,hy-2,1.5,1.5,'#fff')+L(`M${x-10} ${hy-3}Q${x} ${hy-10} ${x+10} ${hy-3}`,'#2a160c',c.kind==='perfect'?2.6:1.8);
     }
     const tilt=horror?d*-7:c.mood==='sad'?d*5:0;
     h+=L(`M${x-9} ${hy-13+tilt}Q${x} ${hy-17} ${x+9} ${hy-13-tilt}`,c.type==='baco'?'#a7a7ad':'#2a1a10',c.type==='baco'?2:3);
@@ -1745,7 +1864,8 @@ function face(c,hy,skin){
     h+=L(`M139 ${hy+22}Q150 ${hy+q} 161 ${hy+22}`,c.kind==='perfect'?'#c2255c':'#8a3322',c.kind==='perfect'?3.5:2.5);
   }
   if(!horror&&c.kind!=='shade')h+=E(124,hy+13,7,4,'#ff6b6b','opacity=".3"')+E(176,hy+13,7,4,'#ff6b6b','opacity=".3"');
-  if(c.tell!=='mole'&&c.kind==='copy'&&!horror)h+=E(127,hy+17,1.9,1.9,'#3b1f10');
+  if(c.tell!=='mole'&&c.kind==='copy'&&!horror)h+=E(c.tell==='moleside'?173:127,hy+17,1.9,1.9,'#3b1f10');
+  if(c.tell==='fang'&&!horror)h+=P(`M142 ${hy+23}l3 8 3 -7ZM152 ${hy+24}l3 7 3 -8Z`,'#fff','stroke="#8a3322" stroke-width=".7"');
   if(c.tell==='scar')h+=L(`M172 ${hy+6}l7 6 -6 4 8 7`,'#7b1646',2)+L(`M174 ${hy+12}l5 -2M173 ${hy+19}l5 -1`,'#7b1646',1);
   if(c.type==='vanphong'&&c.kind==='copy'&&!horror)h+=L(`M126 ${hy+8}q9 4 18 0M156 ${hy+8}q9 4 18 0`,'#7b5a8a',1.6)+L(`M123 ${hy-6}h24v14h-24zM153 ${hy-6}h24v14h-24zM147 ${hy}h6`,'#333',1.6);
   if(c.type==='baco'&&c.kind==='copy'&&!horror)h+=L(`M130 ${hy-22}q20 -5 40 0M118 ${hy+6}l6 2M182 ${hy+6}l-6 2M136 ${hy+15}q-4 7 -2 12M164 ${hy+15}q4 7 2 12`,'#00000033',1.3)+`<circle cx="135" cy="${hy}" r="13" fill="none" stroke="#b08d2f" stroke-width="1.6"/><circle cx="165" cy="${hy}" r="13" fill="none" stroke="#b08d2f" stroke-width="1.6"/>`+L(`M148 ${hy}h4`,'#b08d2f',1.6);
@@ -1828,7 +1948,7 @@ function btype(text,robot){
   btimer=setInterval(()=>{
     if(bpos>=bfull.length)return clearInterval(btimer);
     $('bsay').textContent=bfull.slice(0,++bpos);$('bsay').scrollTop=999;
-    if(bpos%3===0&&!$('boba').hidden)beep(robot?150:380+Math.random()*180,0,.035,'square');
+    if(bpos%3===0&&!$('boba').hidden&&$('bfilm').hidden)beep(robot?150:380+Math.random()*180,0,.035,'square');
   },28);
 }
 $('bsay').onclick=()=>{bpos=bfull.length;$('bsay').textContent=bfull};
@@ -1862,7 +1982,7 @@ function bdraw(){
   const mins=22*60+B.n*30,clock=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
   $('bhud').textContent='Đêm '+(B.night+1)+' · '+clock+' · '+B.money+'k / '+N.kpi+'k';
   const art=bart();if(art!==bshown){bshown=art;$('bart').innerHTML=art}
-  bcup();
+  bcup();btime();
   btype(c?c.who+': “'+(c.react||c.say)+'”':'Hết ca đêm.',c?.tell==='speech');
   $('bacts').hidden=B.over;
   $('blog').textContent=B.log;
@@ -1884,7 +2004,7 @@ function bdone(msg,money,mood,react,shut,after){
   if(bwait)btimeout=setTimeout(next,bwait);else next();
 }
 function blose(msg){
-  const c=B.c;B.over=true;B.log=msg;c.mood='horror';c.react='GRÀÀÀOOO!!!';beep(110,0,.6,'sawtooth');bdraw();
+  const c=B.c;B.over=true;B.why=c.boss?'':'🔍 Bạn bỏ sót: '+SIGNS[c.tell]+'.';B.log=msg+' '+B.why;c.mood='horror';c.react='GRÀÀÀOOO!!!';beep(110,0,.6,'sawtooth');bdraw();
   clearTimeout(btimeout);
   if(bwait)btimeout=setTimeout(()=>bend(2),900);else bend(2);
 }
@@ -1908,7 +2028,7 @@ function bsell(){
   const ward=m.sp!=='Không';
   if(c.monster)return ward?bdone('✨ Quái vật ngửi thấy '+m.sp.toLowerCase()+' liền bỏ chạy! Thưởng 15k.',15,'horror','Á Á Á! Cất nó đi!'):blose(EATEN);
   if(ward)return bmistake('😠 Khách là người thật. Đền 30k.',-30,'Sao trà toàn mùi '+(m.sp==='Muối thánh'?'muối':'tỏi')+' vậy?');
-  if(['size','ice','tea','top'].some(k=>m[k]!==c.order[k]))return bdone('😤 Pha sai món. Trừ 20k.',-20,'sad','Ủa, đâu phải món này…');
+  if(['size','ice','tea','top'].some(k=>m[k]!==c.order[k]))return bdone('😤 Pha sai món. Trừ 20k. 🔍 '+['size','ice','tea','top'].filter(k=>m[k]!==c.order[k]).map(k=>BLABEL[k]+': khách gọi “'+c.order[k]+'”, bạn chọn “'+m[k]+'”').join('; ')+'.',-20,'sad','Ủa, đâu phải món này…');
   const price=m.size==='Ly lớn'?30:25,tip=Date.now()-c.t<20000?10:3;
   bdone('😊 Đúng món! +'+price+'k, boa '+tip+'k.',price+tip,'happy','Ngon quá trời! Cảm ơn nha!');
 }
@@ -1916,7 +2036,7 @@ function brefuse(){
   if(!ready())return;
   const c=B.c;
   if(c.boss)return bdone('Hắn mỉm cười nhạt rồi bỏ đi.',0,'normal','Tiếc thật.');
-  if(!c.monster)return bdone('😢 Bạn từ chối một khách bình thường. Trừ 10k.',-10,'sad','Thôi, mình đi quán khác vậy…');
+  if(!c.monster)return bdone('😢 Bạn từ chối một khách bình thường. Trừ 10k. 🔍 Người này không có dấu hiệu quái vật nào.',-10,'sad','Thôi, mình đi quán khác vậy…');
   if(c.warned)return blose(EATEN);
   c.warned=true;c.mood='horror';c.react='👁️ Nó đứng lì ở quầy, nhìn bạn chằm chằm…';B.log='Đóng cửa cuốn hoặc pha ly có Muối thánh, Tỏi nghiền ngay!';bdraw();
 }
@@ -1942,9 +2062,10 @@ function bshut(){
   if(n===3)for(const id of['btest1','btest2']){const e=document.createElement('button');e.id=id;page.append(e)}
   $('bopts').append(page);
 });
+$('bfskip').onclick=bfend;
 $('bagain').onclick=()=>bnew(0);$('bleave').onclick=()=>{bnew(0);$('bexit').click()};
 $('bexit').onclick=()=>document.querySelector('#tabs button[data-g='+game+']').click();
-$('bhelp').onclick=()=>{$('bnote').hidden=!$('bnote').hidden;$('bhelp').setAttribute('aria-expanded',!$('bnote').hidden)};
+$('bhelp').onclick=()=>{if(!$('bfaces').innerHTML)bfaces();$('bnote').hidden=!$('bnote').hidden;$('bhelp').setAttribute('aria-expanded',!$('bnote').hidden)};
 $('bnote').onclick=()=>$('bhelp').click();
 $('btest1').onclick=()=>btest('bột tỏi đen');$('btest2').onclick=()=>btest('thạch bạc hà');
 $('bsell').onclick=bsell;$('bno').onclick=brefuse;$('bshut').onclick=bshut;
@@ -2220,6 +2341,180 @@ for(const id of['tbot','thost','tjoin','obot','ohost','ojoin','sgo','shost','sjo
 const sharp=Math.min(2,window.devicePixelRatio||1);
 for(const id of['ncv','scv','mcv']){const cv=$(id),w=cv.width,h=cv.height;cv.width=w*sharp;cv.height=h*sharp;cv.getContext('2d')?.scale(sharp,sharp)}
 show('caro');start();reset();spin();
+</script>
+<!-- TAB 04 -->
+<style>
+#t4{position:fixed;inset:0;height:100dvh;z-index:999;display:flex;flex-direction:column;background:#15171c;color:#dfe3ea;font:15px system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#t4[hidden]{display:none}
+#t4 #t4x{position:relative;z-index:6}
+#t4film{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#000;text-align:center}
+#t4film[hidden]{display:none}
+#t4art{width:min(100%,560px);max-height:60%;border-radius:14px;animation:t4zoom 3s ease-out both}
+#t4text{min-height:3em;font-size:17px;animation:t4in .8s both}
+#t4 #t4skip{position:absolute;right:12px;bottom:12px;background:#ffffff1f;border:1px solid #fff5;font-size:14px}
+@keyframes t4zoom{from{transform:scale(.9);opacity:0}}
+@keyframes t4in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#t4art,#t4text{animation:none}}
+#t4open::before{content:"🖥️"}
+#t4.intro>.r~.r,#t4.intro #t4msg{display:none}
+#t4.intro #t4page{margin-bottom:8px;font-size:clamp(12px,2dvh,15px);line-height:1.4}
+#t4 *{box-sizing:border-box;margin:0}
+#t4 button{font:inherit;border:0;border-radius:8px;padding:9px 12px;background:#2f343e;color:#fff;box-shadow:none;width:auto}
+#t4 .r{display:flex;gap:6px;align-items:center;padding:6px 8px}
+#t4 .r>.g{flex:1;min-width:0}
+#t4tabs button{flex:1;padding:9px 2px;font-size:14px}
+#t4tabs button.cur{background:#eef1f6;color:#111}
+#t4addr{background:#262a33;border-radius:99px;padding:5px 12px;font-size:12px;white-space:nowrap;overflow:hidden}
+#t4page{flex:1;min-height:0;position:relative;margin:0 8px;border-radius:10px;background:#eef1f6;color:#15171c;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+#t4page.dark{background:#04070a;color:#8f9}
+#t4pop{position:absolute;left:8%;right:8%;top:30%;background:#fff;color:#111;border:3px solid #d6001c;border-radius:12px;padding:14px;text-align:center;z-index:2}
+#t4msg{min-height:38px;font-size:13px;color:#ffd166;padding:2px 10px;text-align:center}
+#t4hide{flex:1;touch-action:none}
+#t4.afk{filter:brightness(.4);cursor:none}
+#t4 .led{width:14px;height:14px;border-radius:50%;background:#d11;display:inline-block;animation:t4b .6s steps(2) infinite}
+@keyframes t4b{50%{opacity:.1}}
+#t4 .room{width:min(70%,300px);aspect-ratio:4/3;background:radial-gradient(circle at 25% 30%,#39404a,#07090c 60%);border:2px solid #333;position:relative}
+#t4 .room i{position:absolute;right:16%;bottom:0;width:18%;height:55%;background:#000;border-radius:45% 45% 0 0;opacity:.75}
+</style>
+<div id="t4" hidden>
+ <div id="t4film" hidden><svg id="t4art" viewBox="0 0 300 200"></svg><p id="t4text"></p><button id="t4skip">Bỏ qua ▶▶</button></div>
+ <div class="r"><b id="t4clock">00:00</b><span class="g"></span><span id="t4bat"></span><button id="t4x">Đóng</button></div>
+ <div class="r" id="t4tabs"></div>
+ <div class="r"><div class="g" id="t4addr"></div></div>
+ <div id="t4page"></div>
+ <div id="t4msg"></div>
+ <div class="r"><button id="t4hide">Giữ: Nín thở (Space)</button><button id="t4esc">Esc</button></div>
+</div>
+<script>
+(()=>{
+const q=id=>document.getElementById(id),T=['Báo cáo','Chat','File','Cam 04'];
+let S,timer,ac;
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/>`,W=(x,y,t,z,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" fill="${c}">${t}</text>`;
+const desk=()=>R(0,0,300,200,'#0a0d18')+R(0,160,300,40,'#2a1f1a')+R(60,35,180,110,'#222')+R(66,41,168,98,'#dfe7f5')+R(140,145,20,15,'#222');
+const tabs=()=>[0,1,2,3].map(i=>R(70+i*40,45,37,13,i==3?'#d6001c':'#9aa5b8')+W(88+i*40,55,['BC','Chat','File','Cam'][i],8,'#fff')).join('');
+const man='<circle cx="150" cy="150" r="24" fill="#05060a"/><path d="M105 200q5-40 45-40t45 40Z" fill="#05060a"/>';
+const FILM=[
+ [desk()+W(150,100,'00:00',30,'#111')+man,'00:00. Cả văn phòng đã về. Chỉ còn bạn và một báo cáo.',330],
+ [desk()+tabs()+W(150,105,'Báo cáo ca đêm.docx',11,'#333')+man,'Trình duyệt mở 4 tab. Bạn chỉ nhớ mình mở 3.',440],
+ [desk()+R(66,41,168,98,'#05100a')+tabs()+R(190,80,22,59,'#000')+W(100,132,'CAM 04',10,'#8f9'),'Tab thứ tư là camera nội bộ. Trong đó có một góc phòng… rất quen.',160],
+ [desk()+tabs()+R(85,68,130,50,'#fff')+W(150,88,'⚠ Không thể ngắt kết nối',10,'#d6001c')+W(150,104,'phiên đang được quan sát',9,'#333')+man,'Bạn bấm đóng. Nó không cho.',120],
+ [R(0,0,300,200,'#000')+'<circle cx="150" cy="100" r="62" fill="#12131a"/><circle cx="125" cy="90" r="9" fill="#ff2b2b"/><circle cx="175" cy="90" r="9" fill="#ff2b2b"/>','Người trực trước bạn đã biến mất lúc 00:04.',60]];
+let ft;
+function filmEnd(){clearTimeout(ft);q('t4film').hidden=true}
+function film(i){
+ const f=FILM[i];if(!f){filmEnd();return intro(2)}
+ q('t4film').hidden=false;
+ for(const id of['t4art','t4text']){const e=q(id);e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''}
+ q('t4art').innerHTML=f[0];q('t4text').textContent=f[1];beep(f[2],i==4?1:.2,i==4?'sawtooth':'sine');
+ ft=setTimeout(()=>film(i+1),3500);
+}
+function intro(n){
+ clearInterval(timer);S={over:1};q('t4').hidden=false;q('t4').className='intro';document.documentElement.style.overflow='hidden';
+ q('t4clock').textContent='00:00';q('t4bat').textContent='';q('t4x').textContent='Đóng';
+ const p=q('t4page');p.className='';p.innerHTML='';
+ if(n!==2){filmEnd();return film(0)}
+ {
+  add('<h3>📜 Luật</h3><p>• Đèn đỏ nháy: đừng xem Cam 04 quá 25 giây.<br>• Tin nhắn lạ từ chính bạn: xóa lịch sử trước khi sang phút mới.<br>• Mỗi màn chỉ nín thở (Space) 1 lần, dành cho lúc có tiếng gõ cửa.<br>• Popup “Cảnh báo” thì bấm Esc. “Cảnh bảo” là giả, đừng bấm.<br>• Hết pin là thua.</p><h3>🏆 Cách thắng</h3><p><b>Màn 1:</b> tải 3 file ở tab File.<br><b>Màn 2:</b> xem mã 4 số ở góc Cam 04, nhập ở tab Báo cáo.<br><b>Màn 3:</b> tắt 3 tiến trình ở tab Báo cáo, rồi chọn <b>Tắt nguồn</b> trước 00:05.</p><p>🔒 Còn một kết thúc ẩn…</p>');
+  btn('▶ Bắt đầu ca trực',start);
+ }
+}
+const beep=(f,d=.12,w='square')=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const say=m=>q('t4msg').textContent=m;
+const lv=t=>t<90?1:t<195?2:3;
+function start(){
+ q('t4').className='';
+ S={t:0,lv:1,tab:0,bat:100,cam:0,red:0,near:0,files:0,photo:0,chat:null,del1:0,code:null,flash:0,typed:'',locked:0,kill:0,ask:0,pop:null,knock:0,hold:0,used:0,used2:0,order:[0,1,2,3],over:0};
+ q('t4').hidden=false;document.documentElement.style.overflow='hidden';
+ say('Màn 1: vào File tải 3 báo cáo. Đèn đỏ sáng thì đừng xem Cam quá 25 giây. Popup ghi đúng “Cảnh báo” mới được bấm Esc.');
+ clearInterval(timer);timer=setInterval(tick,1000);draw();
+}
+function close(){filmEnd();clearInterval(timer);S.over=1;q('t4').hidden=true;q('t4').classList.remove('afk');document.documentElement.style.overflow=''}
+function hurt(n,m){S.bat-=n;S.near++;say(m);beep(80,.4,'sawtooth');if(S.bat<=0)end('bad')}
+function tick(){
+ if(S.over||document.hidden)return;
+ const t=++S.t;S.bat-=.08;
+ if(S.hold){S.hold++;if(S.hold>4)S.bat-=4}
+ if(t%40==20){S.red=30;beep(500)}else if(S.red)S.red--;
+ if(S.tab==3&&S.red&&!S.hold){if(++S.cam>25){S.cam=0;hurt(25,'Thứ trong camera đã nhìn thấy bạn.')}}else S.cam=0;
+ if(S.chat&&t>=S.chat){S.chat=null;hurt(20,'Bạn không kịp xóa tin nhắn.')}
+ if(t==25||t==70||t==140){S.chat=(Math.floor(t/60)+1)*60;say('🔔 Tab Chat có tin nhắn mới.');beep(900)}
+ if(t%33==15){S.pop={fake:Math.random()<.4,left:6};beep(300);draw()}
+ if(S.pop&&--S.pop.left<0){const f=S.pop.fake;S.pop=null;if(!f)hurt(10,'Cảnh báo bị bỏ qua.');draw()}
+ if(t==130||t==230){S.knock=5;say('🚪 CỘC CỘC CỘC! Giữ Space ngay!')}
+ if(S.knock){beep(110,.1);if(S.hold)S.knock=0,say('Tiếng gõ cửa đã dừng…');else if(!--S.knock)hurt(25,'Nó biết bạn đang ở trong phòng.')}
+ if(S.lv==2){
+  if(t%12==0&&!S.locked){S.flash=2;draw()}else if(S.flash&&!--S.flash)draw();
+  if(t%25==0){S.order.sort(()=>Math.random()-.5);draw()}
+ }
+ if(lv(t)!=S.lv){
+  if(S.lv==1&&S.files<3)hurt(30,'Chưa nộp đủ báo cáo.');
+  if(S.lv==2&&!S.locked)hurt(30,'Cửa tầng hầm chưa khóa.');
+  S.lv=lv(t);S.used=0;S.flash=0;if(S.lv==2)S.code=String(1000+Math.random()*9000|0);
+  say(S.lv==2?'Màn 2: nhìn góc Cam 04 để lấy mã 4 số, nhập ở tab Báo cáo.':'Màn 3: tắt 3 tiến trình lỗi trong Task Manager (tab Báo cáo).');draw();
+ }
+ if(t>=300)return end('bad');
+ if(S.bat<=0)return end('bad');
+ head();
+}
+function head(){
+ q('t4clock').textContent='00:0'+Math.floor(S.t/60);
+ q('t4bat').textContent='🔋'+Math.max(0,Math.ceil(S.bat))+'%';
+ const l=q('t4led');if(l)l.hidden=!S.red;
+}
+const btn=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;q('t4page').append(b);return b};
+const add=h=>q('t4page').insertAdjacentHTML('beforeend',h);
+function draw(){
+ if(S.over)return;
+ const p=q('t4page');p.innerHTML='';p.className=S.tab==3?'dark':'';
+ q('t4tabs').innerHTML='';
+ for(const i of S.order){const b=document.createElement('button');b.textContent=T[i];if(i==S.tab)b.className='cur';b.onclick=()=>{S.tab=i;draw()};q('t4tabs').append(b)}
+ q('t4addr').textContent=S.lv==1?'noibo://ca-dem/bao-cao':S.lv==2?'http://192.168.0.4 • thiết bị cách bạn 3 m':'http://127.0.0.1/dang-xem-ban';
+ q('t4x').textContent=S.lv==2?'Mở khóa':'Đóng';
+ if(S.tab==0){
+  if(S.lv==1)add('<h3>Báo cáo ca đêm</h3><p>Đã đính kèm: '+S.files+'/3 file'+(S.files==3?' ✅ Chờ hết ca.':'')+'</p>');
+  else if(S.lv==2){
+   add('<h3>Khóa cửa tầng hầm</h3><h2>'+(S.locked?'🔒 Đã khóa':(S.typed+'____').slice(0,4))+'</h2>');
+   if(!S.locked){add('<div id="t4k" style="display:grid;grid-template-columns:repeat(5,52px);gap:6px"></div>');
+    for(let n=0;n<10;n++)q('t4k').append(btn(n,()=>{S.typed+=n;if(S.typed.length==4){if(S.typed==S.code){S.locked=1;say('Cửa đã khóa. Nhưng khóa từ phía nào?')}else hurt(10,'Sai mã.');S.typed=''}draw()}))}
+  }else{
+   add('<h3>Task Manager</h3>');
+   ['loi_dong_bo.exe','khong_phan_hoi.exe','webcam_preview.exe'].forEach((n,i)=>{if(i>=S.kill)btn('⛔ Tắt '+n,()=>{if(i!=S.kill)return say('Bị từ chối. Tắt theo thứ tự từ trên xuống.');if(i<2)S.kill++;else S.ask=1;draw()})});
+   if(S.ask){add('<p><span class="led"></span> Bạn không có webcam. Vậy đèn này là gì?</p>');btn('⏻ Tắt nguồn',()=>end('off'));btn('👁 Chấp nhận quyền xem',()=>end('bad'))}
+  }
+ }else if(S.tab==1){
+  add('<h3>Chat nội bộ</h3>');
+  if(S.chat){add('<p><b>Bạn:</b> Đừng nhìn xuống.</p>');btn('Xóa lịch sử',()=>{S.chat=null;if(S.lv==1)S.del1++;say('Đã xóa. Ai vừa dùng tài khoản của bạn?');draw()})}
+  else add('<p>Không có tin nhắn.</p>');
+ }else if(S.tab==2){
+  if(S.photo){add('<div class="room"></div><p>Góc phòng của bạn. Đèn đang tắt.</p>');btn('Đóng ảnh',()=>{S.photo=0;draw()})}
+  else{
+   add('<h3>File</h3>');
+   for(let i=S.files;i<3;i++)btn('⬇ bao_cao_0'+(i+1)+'.docx',()=>{S.files++;beep(700,.05);draw()});
+   if(S.files==3)btn('🖼 anh_cua_ban_01.jpg',()=>{S.photo=1;draw()});
+  }
+ }else{
+  add('<p>CAM 04 <span class="led" id="t4led"></span></p><div class="room">'+(S.lv>1?'<i></i>':'')+(S.flash?'<b style="position:absolute;right:4px;top:4px">'+S.code+'</b>':'')+'</div>');
+ }
+ if(S.pop){add('<div id="t4pop"><b>⚠ '+(S.pop.fake?'Cảnh bảo':'Cảnh báo')+' hệ thống</b><p>Phiên đang được quan sát.<br>Nhấn Esc để đóng.</p></div>')}
+ head();
+}
+function esc(){if(!S||S.over||!S.pop)return;const f=S.pop.fake;S.pop=null;if(f)hurt(15,'Cửa sổ giả! Nó vừa đổi vị trí.');else say('Đã đóng cảnh báo.');draw()}
+function down(){if(S.over||S.hold)return;if(S.used)return say('Màn này bạn đã nín thở rồi.');S.used=1;S.hold=1;if(S.lv==2)S.used2=1;q('t4').classList.add('afk');if(S.knock){S.knock=0;say('Tiếng gõ cửa đã dừng…')}}
+function up(){if(S){S.hold=0;q('t4').classList.remove('afk')}}
+function end(k){
+ if(S.over)return;S.over=1;clearInterval(timer);up();
+ const p=q('t4page');p.className='dark';p.innerHTML='';
+ const done=(title,text)=>{p.innerHTML='<h2>'+title+'</h2><p>'+text+'</p><p>Số lần suýt lộ diện: '+S.near+'</p>';btn('Chơi lại',start);btn('Thoát',close)};
+ if(k=='off'&&!S.used2&&S.del1>=2){beep(200,1,'sine');done('00:00 vĩnh viễn','Bạn tắt được máy. Nhưng Tab 04 tự mở lại một đoạn video quay hôm qua: bạn đang ngồi gõ đúng dòng code để mở game này. Đồng hồ trong video chỉ 00:00, và nó sẽ không bao giờ sang 00:01.')}
+ else if(k=='off'){beep(60,1.2,'sine');done('Ngắt kết nối','Tiếng quạt tản nhiệt tắt hẳn. Bạn ra về khi trời hửng sáng và không ngoái nhìn màn hình. Sáng hôm sau, camera ghi lại: ghế của bạn vẫn còn ấm.')}
+ else{beep(55,2,'sawtooth');p.innerHTML='<div class="room" style="transform:scale(.8)"><i style="right:38%;width:26%"></i><i style="right:8%;height:90%;width:14%"></i></div>';setTimeout(()=>{if(!q('t4').hidden&&S.over)done('Người xem mới','Có ai đó đứng sau ghế bạn. Giờ người ngồi trong Cam 04 là bạn, chờ người trực tiếp theo mở máy. “Ca trực kết thúc. Cảm ơn đã thay thế.”')},3000)}
+}
+q('t4esc').onclick=esc;let sure=0;
+q('t4x').onclick=()=>{if(S.over||Date.now()-sure<3000){sure=0;return close()}sure=Date.now();say('Bấm nút đó lần nữa để thoát game.')};
+const h=q('t4hide');h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);down()};h.onpointerup=h.onpointercancel=up;h.oncontextmenu=e=>e.preventDefault();
+for(const type of['keydown','keyup'])addEventListener(type,e=>{if(q('t4').hidden||(e.code!='Space'&&e.code!='Escape'))return;e.preventDefault();e.stopImmediatePropagation();if(e.code=='Space')type=='keydown'?down():up();else if(type=='keydown'&&!e.repeat)esc()},true);
+q('t4open').onclick=()=>intro(1);q('t4skip').onclick=()=>{filmEnd();intro(2)};
+})();
 </script>
 </body>
 </html>
