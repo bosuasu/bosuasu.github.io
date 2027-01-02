@@ -207,6 +207,41 @@ section#boba[hidden]{display:none}
 #dlist .t1{background:#ffd60a;color:#3b2a00;box-shadow:0 0 14px #ffd60a}#dlist .t2{background:#2b8a3e}#dlist .t3{background:#d9580c}#dlist .t4{background:#6c757d}
 #dpic{width:170px;height:170px;margin:8px auto;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:#fff}
 #dpic[hidden]{display:none}#dpic span{font-size:110px;line-height:1;user-select:none}
+/* Giao diện mới */
+body{font-family:"Baloo 2",system-ui,sans-serif}
+h1{background:linear-gradient(90deg,#d6001c,#ff8a00,#d6336c);-webkit-background-clip:text;background-clip:text;color:transparent}
+img[src="logo.png"]{border-radius:50%;box-shadow:0 6px 18px #e8590c55;border:4px solid #ffd8a8}
+.box{border:2px solid #ffb34788;border-radius:20px;padding:12px;box-shadow:0 6px 18px #0000001a}
+.tiles button{border:0;border-radius:18px;background:linear-gradient(160deg,#fff,#ffe8cc);color:#1b1f3b;box-shadow:0 4px 0 #e8a25c;transition:transform .12s}
+.tiles button:hover{transform:translateY(-3px)}
+.tiles button:active{transform:translateY(3px);box-shadow:0 1px 0 #e8a25c}
+.tiles button.on{background:linear-gradient(135deg,#ff5f6d,#ffb347);color:#fff;box-shadow:0 4px 0 #c2410c}
+button.on,#send,#gok{background:linear-gradient(135deg,#ff5f6d,#ff922b);color:#fff;border:0}
+input,select{border:2px solid #ffb347aa}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d6fd6;outline-offset:2px}
+#log{border:1px solid #ffb34766;border-radius:14px}
+#gate div,#end div,#adm>div{border-top:8px solid #ff922b;box-shadow:0 12px 40px #0006}
+#dinput{border-radius:999px;padding-left:18px}
+#dgo{border-radius:999px;padding-inline:22px}
+#dlist li{border-radius:999px;box-shadow:0 3px 0 #0003;animation:vao .25s ease-out}
+@keyframes vao{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:380px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.tiles button,#dlist li{transition:none;animation:none}}
+/* Giao diện Đoán từ */
+#doan:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;margin:10px 0;border-radius:24px;background:linear-gradient(165deg,#2b1d63,#5b2a86 55%,#a8326e);color:#fff;box-shadow:0 10px 28px #0004}
+#doan>*{grid-column:1/-1;margin:0;order:2}
+#doan>p:first-child{order:0;font-size:15px}
+#doan>p:first-child::before{content:"🔮 ĐOÁN TỪ";display:block;font-size:28px;font-weight:800;color:#ffd60a;letter-spacing:1px}
+#doan>#dbar,#doan>#dmsg,#doan>#dpic,#doan>#dvs{order:1}
+#doan>p:has(#dhost){order:3;border-top:1px dashed #fff6;padding-top:10px}
+#doan>button{grid-column:auto;margin:0;border:0;border-radius:14px;background:#fff;color:#2b1d63;box-shadow:0 4px 0 #0005}
+#doan #dinput{font-size:18px;padding:12px 18px;border:3px solid #ffd60a;background:#fff;color:#1b1f3b}
+#doan #dgo{font-size:18px;font-weight:800}
+#doan #dmsg{min-height:24px;padding:10px 12px;border-radius:14px;background:#ffffff26}
+#doan #dvs{background:#ffffff26;border:0}
+#doan #dboard{padding:12px;border-radius:18px;background:#fff;color:#1b1f3b;min-height:290px}
+#doan #dlist:empty::after{content:"💡 Gõ một từ bất kỳ để bắt đầu. Số hạng càng nhỏ và ngọn lửa càng cao là bạn càng gần!";display:block;padding:40px 10px;text-align:center;color:#6c757d}
+#doan #dlist li{padding:9px 16px}
 </style>
 </head>
 <body>
@@ -251,7 +286,7 @@ section#boba[hidden]{display:none}
 <button class="pull" id="p0">Người 1 KÉO</button><button class="pull" id="p1">Người 2 KÉO</button>
 </section>
 <section id="nhay" hidden>
-<p>Đạp lên lá sen xanh để bay lên. Lá lửa 🔥 bay cao hơn.<br>Giữ nửa trái hoặc phải màn chơi (máy tính: phím ← →).</p>
+<p>Đạp lên lá sen để bay lên.<br>🔥 bay cao · 🌀 lò xo bay cực cao · ↔️ lá trôi · 🍂 đạp một lần là rụng · ⭐ thưởng 50 điểm.<br>Giữ nửa trái hoặc phải màn chơi (máy tính: phím ← →).</p>
 <canvas id="ncv" width="360" height="480" aria-label="Màn chơi ếch nhảy"></canvas>
 <p id="nscore" style="font-weight:700"></p>
 <button id="ngo" class="on">Bắt đầu</button>
@@ -292,13 +327,26 @@ section#boba[hidden]{display:none}
 <p id="dmsg" aria-live="polite" style="font-weight:700"></p>
 <div id="dpic" hidden role="img" aria-label="Hình gợi ý bị làm mờ"><span></span></div>
 <div id="dboard"><div id="dheat"><div id="dtube"><div id="dfire"></div><span id="dflame"></span></div><span id="dbest"></span></div><ul id="dlist"></ul></div>
-<button id="dhint"></button> <button id="dgive">🏳️ Bỏ cuộc</button> <button id="dnew">🔁 Từ mới</button>
+<button id="dhint"></button> <button id="dabc">🔤 Gợi ý chữ</button> <button id="dgive">🏳️ Bỏ cuộc</button> <button id="dnew">🔁 Từ mới</button>
 </section>
 <details class="box" open><summary>Chat chung</summary><div id="log"></div><input id="msg" maxlength="120" placeholder="Tin nhắn"><button id="send">Gửi</button><br><small>Ai cũng đọc được. Đừng gửi tên thật, số điện thoại, địa chỉ hay mật khẩu.</small></details>
-<details><summary>Trò chơi dân gian</summary>
-<p><b>Ô ăn quan:</b> hai người lần lượt rải quân, cách một ô trống thì ăn quân ở ô sau.</p>
-<p><b>Kéo co:</b> đội nào kéo vạch giữa dây về phía mình thì thắng.</p>
-<p><b>Bịt mắt bắt dê:</b> người bịt mắt tìm bắt người trong vòng.</p>
+<details id="help" class="box" style="text-align:left"><summary>📖 Cách chơi tất cả trò</summary>
+<p><b>❌ Cờ caro:</b> Hai người lần lượt đánh X và O. Ai có 5 quân liền nhau trước thì thắng.</p>
+<p><b>♛ Cờ vua:</b> Trắng đi trước. Mỗi quân có cách đi riêng; chiếu hết vua đối phương thì thắng.</p>
+<p><b>帥 Cờ tướng:</b> Đỏ đi trước. Tướng không được đối mặt nhau; làm đối phương hết nước đi thì thắng.</p>
+<p><b>🥜 Ô ăn quan:</b> Lần lượt chọn một ô của mình rồi rải quân. Rải hết mà gặp một ô trống thì ăn quân ở ô kế tiếp. Ai nhiều điểm hơn thì thắng.</p>
+<p><b>👻 Trốn tìm:</b> Một ma và tối đa 3 người trốn. Người trốn chọn phòng, ma đoán phòng để tìm. Còn người chưa bị tìm thấy khi ma hết lượt thì họ thắng.</p>
+<p><b>✌️ Oẳn tù tì:</b> Búa thắng Kéo, Kéo thắng Bao, Bao thắng Búa.</p>
+<p><b>🎲 Rubik 3x3:</b> Kéo khối để đổi góc nhìn, bấm nút để xoay mặt. Đưa mỗi mặt về một màu là xong.</p>
+<p><b>💪 Kéo co:</b> Bấm nút KÉO thật nhanh trong 10 giây. Máy tính: phím A và L.</p>
+<p><b>🐸 Ếch nhảy:</b> Giữ nửa trái hoặc phải để di chuyển, đáp lên lá để bay lên. Rơi xuống đáy là thua.</p>
+<p><b>🐊 Cá sấu lên bờ:</b> Xuống nước để ghi điểm, lên bờ thì an toàn. Bị bắt thì bạn làm cá sấu.</p>
+<p><b>🏺 Đập niêu:</b> Bạn bị bịt mắt. Nghe “nóng, lạnh” để tìm niêu rồi bấm Đập. Có 3 lần đập.</p>
+<p><b>🤸 Nhảy dây:</b> Bấm Nhảy sao cho đang ở trên không khi dây quay xuống chân. Dây nhanh dần.</p>
+<p><b>🐐 Bắt dê:</b> Trời tối, nghe tiếng “be be” để đi tới bắt dê trong 45 giây.</p>
+<p><b>🐉 Đua thuyền:</b> Chèo TRÁI, PHẢI luân phiên. Chèo một bên hai lần thì thuyền chậm lại.</p>
+<p><b>🥤 Trà sữa đêm:</b> Khách là người thì pha đúng món. Gặp quái vật thì đóng cửa cuốn hoặc bán ly có Muối thánh, Tỏi nghiền.</p>
+<p><b>🔮 Đoán từ:</b> Gõ từ để đoán từ bí mật. Hạng càng nhỏ càng gần, #1 là trúng.</p>
 </details>
 
 <div id="disco" hidden></div>
@@ -1011,15 +1059,18 @@ $('view').onpointerup=$('view').onpointercancel=()=>drag=null;
 let F2,pads,nraf,nlast,nscore=0,nbest=0,ndir=0;
 const keys={};
 try{nbest=+localStorage.getItem('nbest')||0}catch(e){}
-const pad=y=>({x:Math.random()*290,y,boost:Math.random()<.08});
+// loại lá: lửa, lò xo, trôi, mục, vàng
+const LEAF={'':['#1c7c38','#34b255','#a9e8a0',''],fire:['#b9270c','#f4621f','#ffd27a',''],spring:['#6b21a8','#a855f7','#e9d5ff','🌀'],move:['#0b5394','#2f9be0','#cdeaff','↔️'],break:['#6b4423','#a9743f','#e6c39a','🍂'],gold:['#b8860b','#ffd60a','#fff6b0','⭐']};
+const pad=y=>{const r=Math.random(),type=r<.08?'fire':r<.13?'spring':r<.25?'move':r<.35?'break':r<.41?'gold':'';return{x:Math.random()*290,y,type,dx:type==='move'?(Math.random()<.5?-1.5:1.5):0}};
 function nreset(){
   F2={x:180,y:400,v:-11};nscore=0;ndir=0;
-  pads=[{x:145,y:440,boost:false}];
+  pads=[{x:145,y:440,type:'',dx:0}];
   for(let y=370;y>-20;y-=70)pads.push(pad(y));
 }
 function leaf(c,p,t){
   const x=p.x+35,y=p.y+7;
-  if(p.boost){
+  const [edge,fill,vein,icon]=LEAF[p.type];
+  if(p.type==='fire'){
     // lửa bập bùng sau lá
     for(const [dx,h,i] of[[-22,22,0],[-8,34,1],[8,28,2],[22,20,3]]){
       const f=h+Math.sin(t*12+i*2)*5;
@@ -1029,10 +1080,11 @@ function leaf(c,p,t){
     }
   }
   oval(c,x,y+4,35,10,'#0002');
-  oval(c,x,y,36,11,p.boost?'#b9270c':'#1c7c38');oval(c,x,y-2,33,8.5,p.boost?'#f4621f':'#34b255');
-  c.strokeStyle=p.boost?'#ffd27a':'#a9e8a0';c.lineWidth=1.2;c.beginPath();
+  oval(c,x,y,36,11,edge);oval(c,x,y-2,33,8.5,fill);
+  c.strokeStyle=vein;c.lineWidth=1.2;c.beginPath();
   for(const [dx,dy] of[[-28,-2],[-18,-7],[0,-9],[18,-7],[28,-2],[16,4],[-16,4]]){c.moveTo(x,y-2);c.lineTo(x+dx,y-2+dy*.8)}
   c.stroke();
+  if(icon){c.font='18px system-ui';c.textAlign='center';c.fillStyle='#000';c.fillText(icon,x,y+4)}
 }
 function frog(c,x,y,v){
   // đang bay lên thì duỗi chân
@@ -1061,8 +1113,12 @@ function ndraw(){
 }
 function nstep(k){
   const dir=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)||ndir,old=F2.y;
-  F2.x=(F2.x+dir*5*k+360)%360;F2.v+=.35*k;F2.y+=F2.v*k;
-  if(F2.v>0)for(const p of pads)if(old<=p.y&&F2.y>=p.y&&F2.x>p.x-12&&F2.x<p.x+82){F2.y=p.y;F2.v=p.boost?-20:-11;beep(p.boost?880:520,0,.1);break}
+  F2.x=(F2.x+dir*5*k+360)%360;
+  for(const p of pads)if(p.dx){p.x+=p.dx*k;if(p.x<0||p.x>290){p.dx=-p.dx;p.x=Math.max(0,Math.min(290,p.x))}}F2.v+=.35*k;F2.y+=F2.v*k;
+  if(F2.v>0)for(const p of pads)if(old<=p.y&&F2.y>=p.y&&F2.x>p.x-12&&F2.x<p.x+82){F2.y=p.y;F2.v=p.type==='spring'?-25:p.type==='fire'?-20:-11;beep(p.type==='spring'?1100:p.type==='fire'?880:520,0,.1);
+    if(p.type==='gold'){nscore+=50;p.type='';beep(1320,.08,.15)}
+    if(p.type==='break'){pads.splice(pads.indexOf(p),1);beep(200,.05,.15)}
+    break}
   if(F2.y<220){
     const d=220-F2.y;F2.y=220;nscore+=d/10;
     for(const p of pads)p.y+=d;
@@ -1922,10 +1978,50 @@ const WORDS=[
 ['bóng đá','⚽','quả bóng|bóng|cầu thủ|sân bóng|bàn thắng|khung thành|thủ môn|đá bóng|trận đấu|đội bóng|ghi bàn|sút|sân cỏ|trọng tài|tiền đạo|hậu vệ|tiền vệ|huấn luyện viên|world cup|giải đấu|cổ động viên|khán giả|penalty|việt vị|thẻ đỏ|thẻ vàng|chuyền|lưới|giày đá bóng|áo đấu|vô địch|cúp|sân vận động|đội tuyển|hiệp|tỉ số|phạt góc|messi|ronaldo|quang hải','thể thao|bóng rổ|bóng chuyền|cầu lông|tennis|bơi|chạy|tập luyện|sức khỏe|đồng đội|chiến thắng|thua|thắng|hòa|còi|cờ|huy chương|tivi|xem|đêm|bia|bạn bè|trường học|sân chơi|mồ hôi|giày|tất|quần đùi|việt nam|anh|brazil|argentina|tây ban nha|pháp|đức|trò chơi|kéo co|đá cầu|game|hò reo|ăn mừng|đi bão|tiền thưởng'],
 ['sinh nhật','🎂','bánh sinh nhật|bánh kem|nến|quà|quà tặng|chúc mừng|thổi nến|bữa tiệc|tiệc|tuổi|bánh|kem|bóng bay|thiệp|ước|điều ước|ngày sinh|hát|bạn bè|gia đình|lời chúc|quà sinh nhật|mũ sinh nhật|hoa|vui vẻ|tổ chức|mời|thêm tuổi|cắt bánh|trang trí|pháo giấy|bất ngờ|kỷ niệm|hạnh phúc|tặng','đám cưới|tết|noel|lễ hội|nhà hàng|karaoke|ăn uống|nước ngọt|trái cây|kẹo|socola|đồ chơi|gấu bông|sách|tiền|lì xì|chụp ảnh|máy ảnh|âm nhạc|nhảy|cười|khóc|mẹ|bố|con|ông bà|anh chị|em bé|người yêu|bạn thân|tuổi thơ|trưởng thành|lịch|tháng|ngày|năm|buổi tối|hộp quà|nơ|lửa|diêm|bật lửa|sữa'],
 ['tết','🎆','bánh chưng|lì xì|hoa đào|hoa mai|năm mới|pháo hoa|giao thừa|bao lì xì|tiền mừng tuổi|bánh tét|mứt|chúc tết|câu đối|cây quất|mâm ngũ quả|xuân|mùa xuân|âm lịch|sum họp|đoàn viên|về quê|chợ tết|ông đồ|mùng một|áo dài|dưa hành|giò chả|thịt kho|hạt dưa|xông đất|ông táo|cúng|tổ tiên|dọn nhà|sắm tết|nghỉ tết|lễ|múa lân','gia đình|ông bà|bố mẹ|họ hàng|quê hương|chợ|hoa|cây|tiền|quần áo mới|thịt|gà|xôi|rượu|bia|trà|kẹo|bầu cua|đánh bài|du xuân|chùa|cầu may|may mắn|tài lộc|bình an|sức khỏe|vui vẻ|xe khách|tàu|máy bay|kẹt xe|lịch|tháng giêng|đỏ|vàng|lồng đèn|trung thu|noel|sinh nhật|lễ hội|pháo|trống|lạnh|mưa phùn'],
-['mưa','🌧️','trời mưa|giọt mưa|nước mưa|áo mưa|ô|dù|mây đen|sấm|sét|bão|lũ|ngập|ướt|cơn mưa|mây|gió|mùa mưa|mưa rào|mưa phùn|cầu vồng|giọt nước|lụt|ẩm|sấm sét|trời|mát|lạnh|ủng|ếch|tiếng mưa|mái nhà|hạt mưa|dông|áp thấp|thời tiết','nước|sông|suối|biển|hồ|nắng|mặt trời|mùa hè|mùa đông|mùa thu|mùa xuân|cây|lá|hoa|đất|bùn|đường|xe máy|kẹt xe|trú mưa|hiên nhà|cửa sổ|chăn|ngủ|cà phê|buồn|nhớ|bài hát|thơ|cảm lạnh|ốm|quần áo|phơi đồ|nông dân|lúa|ruộng|trồng trọt|hạn hán|tuyết|sương|khí hậu|dự báo|ốc sên|giun']
+['mưa','🌧️','trời mưa|giọt mưa|nước mưa|áo mưa|ô|dù|mây đen|sấm|sét|bão|lũ|ngập|ướt|cơn mưa|mây|gió|mùa mưa|mưa rào|mưa phùn|cầu vồng|giọt nước|lụt|ẩm|sấm sét|trời|mát|lạnh|ủng|ếch|tiếng mưa|mái nhà|hạt mưa|dông|áp thấp|thời tiết','nước|sông|suối|biển|hồ|nắng|mặt trời|mùa hè|mùa đông|mùa thu|mùa xuân|cây|lá|hoa|đất|bùn|đường|xe máy|kẹt xe|trú mưa|hiên nhà|cửa sổ|chăn|ngủ|cà phê|buồn|nhớ|bài hát|thơ|cảm lạnh|ốm|quần áo|phơi đồ|nông dân|lúa|ruộng|trồng trọt|hạn hán|tuyết|sương|khí hậu|dự báo|ốc sên|giun'],
+['máy bay','✈️','phi công|sân bay|tiếp viên|cất cánh|hạ cánh|hành khách|vé máy bay|cánh|hành lý|bay|đường băng|chuyến bay','du lịch|bầu trời|mây|hộ chiếu|xa|tàu|xe|chim|nước ngoài|tên lửa'],
+['xe máy','🛵','mũ bảo hiểm|xăng|bánh xe|yên xe|tay ga|phanh|biển số|bằng lái|xe số|xe ga|còi|gương','đường|giao thông|kẹt xe|xe đạp|ô tô|sửa xe|cây xăng|shipper|đèn đỏ|công an'],
+['điện thoại','📱','màn hình|sạc|pin|cuộc gọi|tin nhắn|ứng dụng|camera|sim|tai nghe|ốp lưng|chụp ảnh|gọi điện','mạng|wifi|internet|máy tính|game|video|liên lạc|công nghệ|bạn bè|tiền'],
+['máy tính','💻','bàn phím|chuột|màn hình|laptop|phần mềm|ổ cứng|lập trình|loa|máy in|tệp|thư mục|bộ nhớ','mạng|internet|văn phòng|game|điện|công việc|học|điện thoại|robot|công nghệ'],
+['nhà bếp','🍳','nồi|chảo|bếp ga|dao|thớt|nấu ăn|tủ lạnh|bát|đĩa|đũa|thìa|gia vị','cơm|rau|thịt|cá|nước mắm|muối|đường|lửa|mẹ|rửa bát'],
+['phở','🍜','bánh phở|nước dùng|thịt bò|thịt gà|hành|quẩy|tái|nạm|gân|giá đỗ|chanh|ớt','ăn sáng|quán ăn|bún|mì|ngon|nóng|hà nội|tô|đũa|rau thơm'],
+['bánh mì','🥖','pate|chả lụa|dưa leo|ngò|thịt nướng|trứng|bơ|xíu mại|giòn|lò nướng|bột mì|men','ăn sáng|xe đẩy|sữa|cà phê|vỉa hè|ớt|no|rẻ|tiệm bánh|bánh ngọt'],
+['cà phê','☕','hạt cà phê|phin|sữa đặc|cà phê sữa|cà phê đen|bạc xỉu|đắng|quán cà phê|đá|tỉnh ngủ|rang|pha','buổi sáng|trà|đường|ly|bạn bè|trò chuyện|làm việc|nhạc|wifi|tây nguyên'],
+['trái cây','🍉','xoài|chuối|cam|táo|nho|dưa hấu|sầu riêng|nhãn|vải|ổi|thanh long|chôm chôm','vườn|ngọt|chua|vitamin|chợ|nước ép|sinh tố|cây|hạt|vỏ'],
+['con mèo','🐱','meo|mèo con|ria|móng vuốt|bắt chuột|cát vệ sinh|pate|lông|đuôi|boss|kêu|sen','thú cưng|con chó|con chuột|cá|dễ thương|nuôi|ngủ|lười|thú y|sữa'],
+['con chó','🐶','sủa|chó con|giữ nhà|xương|vẫy đuôi|dắt chó|xích|trung thành|cún|chuồng|tiêm phòng|liếm','thú cưng|con mèo|bạn|nuôi|chạy|công viên|thú y|lông|cắn|dại'],
+['rừng','🌳','cây|gỗ|lá|thú rừng|kiểm lâm|cháy rừng|rừng rậm|dây leo|nấm|suối|cây cổ thụ|phá rừng','núi|con hổ|con khỉ|chim|thiên nhiên|xanh|lũ|cắm trại|không khí|môi trường'],
+['núi','⛰️','leo núi|đỉnh núi|đồi|dốc|hang động|vách đá|thác|sườn núi|núi lửa|đá|đèo|thung lũng','rừng|mây|lạnh|du lịch|cắm trại|sương mù|suối|tuyết|bản làng|cao'],
+['dòng sông','🏞️','nước|thuyền|cầu|bờ sông|phù sa|đò|bến|chảy|đê|hạ lưu|thượng nguồn|kênh','biển|suối|hồ|cá|tôm|câu cá|bơi|lũ|đồng bằng|chợ nổi'],
+['trăng','🌕','trăng tròn|trăng khuyết|ánh trăng|chị hằng|chú cuội|đêm rằm|mặt trăng|cung trăng|cây đa|phi hành gia|nguyệt thực|lưỡi liềm','trung thu|ngôi sao|bầu trời|ban đêm|mặt trời|vũ trụ|thỏ|tối|sáng|thơ'],
+['trung thu','🏮','đèn lồng|bánh trung thu|múa lân|rước đèn|phá cỗ|chị hằng|chú cuội|đèn ông sao|trăng rằm|bánh nướng|bánh dẻo|mâm cỗ','trẻ em|tháng tám|trăng|trống|bưởi|kẹo|vui|gia đình|quà|mùa thu'],
+['đám cưới','💒','cô dâu|chú rể|váy cưới|nhẫn cưới|tiệc cưới|thiệp cưới|phong bì|rước dâu|hoa cưới|kết hôn|tuần trăng mật|ăn hỏi','tình yêu|vợ chồng|gia đình|khách mời|nhà hàng|chụp ảnh|vest|hạnh phúc|vàng|sính lễ'],
+['gia đình','👨‍👩‍👧','bố|mẹ|ông bà|anh chị|em|con cái|cha mẹ|vợ chồng|tổ ấm|họ hàng|cháu|sum họp','nhà|yêu thương|bữa cơm|tết|hạnh phúc|quê|chăm sóc|kết hôn|thú cưng|kỷ niệm'],
+['âm nhạc','🎵','bài hát|ca sĩ|giai điệu|nhạc cụ|đàn|trống|sáo|hợp âm|nhạc sĩ|ban nhạc|karaoke|tai nghe','sân khấu|nhảy múa|loa|micro|vui|buồn|nghe|hát|lễ hội|thần tượng'],
+['phim','🎬','diễn viên|đạo diễn|rạp phim|màn ảnh|kịch bản|bỏng ngô|phim hoạt hình|phim ma|vé xem phim|cảnh quay|tập phim|khán giả','tivi|giải trí|cuối tuần|hẹn hò|truyện|video|máy quay|nổi tiếng|buồn|cười'],
+['sách','📚','trang sách|tác giả|thư viện|truyện|tiểu thuyết|đọc sách|bìa sách|nhà sách|giấy|chương|nhà văn|truyện tranh','học sinh|trường|kiến thức|bút|vở|kệ sách|học|thơ|báo|kính'],
+['ngân hàng','🏦','tiền|tài khoản|thẻ|atm|chuyển khoản|tiết kiệm|lãi suất|vay|rút tiền|gửi tiền|séc|mật khẩu','lương|nợ|vàng|kinh tế|giàu|nhân viên|bảo vệ|mua sắm|đầu tư|ví'],
+['chợ','🧺','người bán|người mua|hàng hóa|mặc cả|sạp hàng|rau|thịt|cá|tiểu thương|chợ nổi|đi chợ|giỏ','siêu thị|tiền|đông đúc|ồn ào|mẹ|buổi sáng|trái cây|cân|quán|mua sắm'],
+['cánh đồng','🌾','lúa|nông dân|con trâu|gặt|cấy|máy cày|rơm|thóc|bù nhìn|mạ|ruộng|cò','làng quê|gạo|cơm|nón lá|nắng|mương|thả diều|mùa màng|phân bón|xanh'],
+['giấc ngủ','😴','giường|gối|chăn|mơ|ác mộng|ngáy|buồn ngủ|ngủ trưa|đệm|màn|báo thức|ngáp','ban đêm|mệt|nghỉ ngơi|phòng ngủ|yên tĩnh|sức khỏe|đèn ngủ|thức khuya|cà phê|tối'],
+['mùa đông','❄️','lạnh|tuyết|áo ấm|khăn quàng|găng tay|áo len|gió mùa|sương|rét|lò sưởi|mũ len|băng','giáng sinh|chăn|nóng|lẩu|mùa hè|mùa thu|cảm cúm|núi|trà nóng|thời tiết'],
+['mặt trời','☀️','nắng|bình minh|hoàng hôn|ánh sáng|nóng|mọc|lặn|tia nắng|kem chống nắng|nhật thực|hướng dương|ban ngày','mặt trăng|bầu trời|mùa hè|vũ trụ|hành tinh|kính râm|ô|mây|năng lượng|sáng'],
+['công an','👮','cảnh sát|tội phạm|bắt giữ|còng tay|đồn công an|điều tra|trộm|cướp|tuần tra|còi|phạt|đồng phục','giao thông|đèn đỏ|nhà tù|an toàn|luật|bộ đội|xe|bằng lái|tòa án|bảo vệ'],
+['bơi lội','🏊','hồ bơi|kính bơi|đồ bơi|phao|lặn|bơi ếch|bơi sải|đuối nước|cứu hộ|mũ bơi|nước|khởi động','biển|sông|mùa hè|thể thao|mát|huấn luyện viên|thi đấu|sức khỏe|ướt|khăn tắm'],
+['trò chơi dân gian','🪁','ô ăn quan|kéo co|nhảy dây|trốn tìm|bịt mắt bắt dê|đập niêu|thả diều|đánh đu|nhảy sạp|chơi chuyền|bắn bi|cá sấu lên bờ','tuổi thơ|trẻ em|lễ hội|làng quê|sân đình|tết|bạn bè|vui|cờ|thi đấu'],
+['hà nội','🏛️','hồ gươm|tháp rùa|phố cổ|lăng bác|hồ tây|văn miếu|cầu long biên|thủ đô|chùa một cột|cốm|bún chả','phở|miền bắc|xe máy|mùa thu|hoa sữa|du lịch|kẹt xe|thành phố|sài gòn|cà phê'],
+['sài gòn','🌆','chợ bến thành|thành phố hồ chí minh|nhà thờ đức bà|củ chi|địa đạo|phố đi bộ|cơm tấm|quận|bưu điện|sông sài gòn','miền nam|kẹt xe|nắng|mưa|xe máy|cà phê|hà nội|thành phố|đông đúc|bánh mì'],
+['đà lạt','🌲','ngàn hoa|rừng thông|sương mù|hồ xuân hương|tây nguyên|dâu tây|thung lũng|se lạnh|vườn hoa|sữa đậu nành','du lịch|núi|lạnh|áo len|trăng mật|cà phê|đồi|săn mây|hoa hồng|chợ'],
+['lớp học','🏫','bảng đen|phấn|bàn ghế|cô giáo|học sinh|điểm danh|lớp trưởng|bài tập|giờ ra chơi|thước kẻ','trường học|sách|vở|bút|thi|kiểm tra|bạn học|đồng phục|quạt|cửa sổ'],
+['sở thú','🦁','sư tử|con voi|con hổ|hươu cao cổ|con khỉ|chuồng|gấu trúc|hà mã|ngựa vằn|con công','con vật|trẻ em|vé|tham quan|rừng|công viên|cuối tuần|cá sấu|chụp ảnh|kem'],
+['nhà ma','👻','ma|sợ|bóng tối|la hét|quan tài|bộ xương|dơi|mạng nhện|nghĩa địa|xác ướp','phim ma|đêm|nến|quái vật|công viên|trò chơi|ác mộng|can đảm|tiếng động|lạnh'],
+['siêu thị','🛒','xe đẩy|thu ngân|quầy hàng|mã vạch|hóa đơn|khuyến mãi|giảm giá|túi ni lông|kệ hàng|tính tiền','chợ|mua sắm|tiền|rau|thịt|sữa|bánh kẹo|gửi xe|thẻ|cuối tuần'],
+['bóng rổ','🏀','rổ|ném bóng|úp rổ|ba điểm|dẫn bóng|sân bóng rổ|chuyền bóng|cầu thủ|bảng rổ|lưới','bóng đá|thể thao|cao|nhảy|đội|huấn luyện viên|trọng tài|giày|trường|mồ hôi'],
 ];
 // từ thường gặp không dính tới từ khóa nào, để đoán xa vẫn được chấm
 const FAR='con voi|con chó|con mèo|con hổ|sư tử|con bò|con trâu|con lợn|con ngựa|con khỉ|con chuột|con rắn|con vịt|con dê|xe tải|xe đạp điện|xe lửa|tên lửa|vũ trụ|mặt trăng|ngôi sao|hành tinh|sa mạc|núi lửa|kim cương|sắt|thép|đá quý|xi măng|gạch|búa|đinh|cưa|kéo|dao|thớt|nồi|chảo|bát|đũa|thìa|gương|lược|xà phòng|bàn chải|điện thoại|tivi|tủ|giường|chính trị|kinh tế|ngân hàng|luật sư|thợ mộc|thợ điện|phi công|lính|vua|hoàng hậu|rồng|ma|quái vật|robot|toán học|khủng long|chim cánh cụt|đàn piano|đàn ghi ta|bức tranh|nhà tù|cầu thang|con đường|thành phố|làng|cánh đồng'.split('|');
+// thêm từ được phép đoán
+FAR.push(...'áo|quần|váy|giày|dép|tất|mũ|nón|khăn|kính|đồng hồ|vòng tay|dây chuyền|bông tai|balo|túi xách|vali|chìa khóa|ổ khóa|cửa|cửa sổ|mái|tường|sàn|trần|ban công|sân|vườn|hàng rào|cổng|ghế|bàn|kệ|thảm|rèm|quạt|máy lạnh|máy giặt|bàn ủi|máy sấy|đèn|nến|bật lửa|diêm|chổi|khăn lau|thùng rác|xô|chậu|kim|chỉ|vải vóc|len|da|nhựa|thủy tinh|gốm|đất|cát sỏi|than|dầu|khí|điện|nước đá|hơi nước|khói|bụi|đầu|tóc|trán|mắt|mũi|miệng|răng|lưỡi|tai|cổ|vai|tay|ngón tay|bụng|lưng|chân|đầu gối|tim|phổi|gan|não|máu|xương|con gà|con ngan|con ngỗng|con cừu|con thỏ|con sóc|con nai|con gấu|con sói|con cáo|con báo|tê giác|hà mã|hươu cao cổ|ngựa vằn|chuột túi|gấu trúc|cá sấu|cá mập|cá voi|cá heo|bạch tuộc|mực|cua đồng|ốc sên|con ếch|con cóc|con rùa|thằn lằn|tắc kè|con ong|con bướm|con kiến|con muỗi|con ruồi|con gián|con nhện|chuồn chuồn|châu chấu|dế|đom đóm|đại bàng|cú mèo|con quạ|con vẹt|bồ câu|chim sẻ|con công|đà điểu|hoa hồng|hoa sen|hoa cúc|hoa lan|hoa huệ|xương rồng|tre|chuối chín|mít|bưởi|quýt|mận|lê|dâu tây|măng cụt|na|khế|cóc|me|dứa|đu đủ|bí đỏ|bí đao|mướp|cà chua|cà rốt|khoai tây|khoai lang|bắp cải|su hào|súp lơ|rau muống|xà lách|hành tây|tỏi|gừng|nghệ|sả|tiêu|đậu phụ|đậu phộng|mè|ngô|sắn|xôi|cháo|bún chả|hủ tiếu|bánh xèo|bánh cuốn|nem|gỏi|lẩu|canh|kho|chiên|xào|luộc|hấp|nướng|vui|buồn|giận|sợ|lo lắng|ngạc nhiên|xấu hổ|tự hào|cô đơn|nhớ|ghét|thương|mệt mỏi|hồi hộp|can đảm|hiền|dữ|thông minh|chăm chỉ|lười biếng|trung thực|kiên nhẫn|đi|chạy|nhảy|đứng|ngồi|nằm|leo|bò|cầm|nắm|ném|đẩy|vẽ|viết|đọc|nói|cười|khóc|hét|thì thầm|suy nghĩ|quên|tìm|giấu|xây|sửa|trồng|tưới|hái|câu|săn|nuôi|tắm|giặt|quét|lau|nhà văn hóa|bưu điện|bảo tàng|sở thú|công viên|nhà thờ|chùa|đền|lăng|tháp|khách sạn|nhà hàng|tiệm tóc|hiệu thuốc|nhà máy|công trường|bến xe|nhà ga|bến cảng|hải đăng|đảo hoang|hang|hồ|ao|giếng|đầm lầy|thảo nguyên|bác nông dân|ngư dân|đầu bếp|thợ may|thợ xây|thợ cắt tóc|họa sĩ|kiến trúc sư|kỹ sư|nha sĩ|nhà khoa học|phóng viên|người mẫu|lính cứu hỏa|bảo mẫu|tài xế|thủy thủ|màu đỏ|màu xanh|màu vàng|màu tím|màu hồng|màu trắng|màu đen|màu nâu|hình tròn|hình vuông|tam giác|số|chữ|giờ|phút|ngày|tuần|tháng|năm|thế kỷ|quá khứ|tương lai|hòa bình|chiến tranh|tự do|công bằng|may mắn|bí mật|ước mơ|ký ức'.split('|'));
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const tidy=t=>t.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
 const VOCAB=[...new Set([...FAR,...WORDS.flatMap(w=>[w[0],...w[2].split('|'),...w[3].split('|')])].map(tidy))];
@@ -1958,11 +2054,12 @@ function dguess(){
   const g={w,r:D.ranks.get(w)??farRank(w)};
   D.guesses.push(g);dlatest=g;
   if(g.r===1&&DM){dclaim(false);dpub(dstate())}
-  else if(g.r===1){D.done=true;$('dmsg').textContent='🏆 Trúng phóc! “'+w+'” sau '+D.guesses.length+' lượt.';[523,659,784,1047].forEach((f,i)=>beep(f,i*.14,.25))}
+  else if(g.r===1){D.done=true;$('dmsg').textContent='🏆 Trúng phóc! “'+w+'” sau '+D.guesses.length+' lượt. Đã thắng '+dwin()+' ván.';[523,659,784,1047].forEach((f,i)=>beep(f,i*.14,.25))}
   else{$('dmsg').textContent='“'+w+'” đứng hạng #'+g.r+(g.r<=100?' — rất sát!':g.r<=1000?' — có liên quan.':' — xa lắc.');beep(200+1000*heat(g.r),0,.12)}
   ddraw();
 }
-let dlatest=null;
+let dlatest=null,dwins=0;
+function dwin(){try{dwins=+localStorage.getItem('dwins')||dwins}catch(e){}dwins++;try{localStorage.setItem('dwins',dwins)}catch(e){}return dwins}
 const heat=r=>Math.max(.03,1-Math.log10(r)/4);
 const tier=r=>r===1?'t1':r<=100?'t2':r<=1000?'t3':'t4';
 function ddraw(){
@@ -1981,6 +2078,7 @@ function ddraw(){
 }
 $('dgo').onclick=()=>{dguess();$('dinput').focus()};
 $('dinput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)dguess()};
+$('dabc').onclick=()=>{if(DM||D.done)return;const p=D.key.split(' ');$('dmsg').textContent='Từ bí mật có '+p.length+' tiếng, bắt đầu bằng chữ “'+p[0][0].toUpperCase()+'”.'};
 $('dhint').onclick=()=>{if(!D.done&&D.hint<4){D.hint++;ddraw()}};
 $('dgive').onclick=()=>{if(D.done)return;if(DM)return dclaim(true);D.done=true;$('dmsg').textContent='Đáp án là “'+D.key+'”.';ddraw()};
 $('dnew').onclick=()=>{if(DM)return dbegin();dlatest=null;dnew()};
@@ -2062,7 +2160,7 @@ function dhandle(m){
 }
 function dui(){
   const on=!!DM;
-  $('dvs').hidden=!on;$('dsolo').hidden=!on;$('dhint').hidden=on;
+  $('dabc').hidden=on;$('dvs').hidden=!on;$('dsolo').hidden=!on;$('dhint').hidden=on;
   $('dgive').hidden=on&&(!DM.opp||D.done);
   $('dnew').hidden=on&&!(DM.host&&DM.opp&&D.done);
   $('dnew').textContent=on?'🔁 Ván mới':'🔁 Từ mới';
